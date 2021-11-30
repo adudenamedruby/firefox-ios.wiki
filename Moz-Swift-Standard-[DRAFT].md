@@ -29,7 +29,7 @@ Control characters, combining characters, and variation selectors that *do affec
 The strings below are well-formed because the umlauts and variation selectors associate with neighboring characters in the string. The second example is in fact composed of five Unicode scalars, but they are unescaped because the specific combination is rendered as a single character.
 
 ```
-Should do:
+:white_check_mark:
 let size = "Übergröße"
 let shrug = "🤷🏿‍️"
 ```
