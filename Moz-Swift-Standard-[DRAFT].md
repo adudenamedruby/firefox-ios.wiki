@@ -54,21 +54,26 @@ Unicode escape sequences (\u{????}) and literal code points (for example, Ü) ou
 
 More specifically, string literals are either:
 
-    composed of a combination of Unicode code points written literally and/or single character escape sequences (such as \t, but not \u{????}), or
-    composed of 7-bit ASCII with any number of Unicode escape sequences and/or other escape sequences.
+* composed of a combination of Unicode code points written literally and/or single character escape sequences (such as \t, but not \u{????}), or
+* composed of 7-bit ASCII with any number of Unicode escape sequences and/or other escape sequences.
 
 The following example is correct because \n is allowed to be present among other Unicode code points.
 
+```
 let size = "Übergröße\n"
+```
 
 The following example is allowed because it follows the rules above, but it is not preferred because the text is harder to read and understand compared to the string above.
 
+```
 let size = "\u{00DC}bergr\u{00F6}\u{00DF}e\n"
+```
 
 The example below is forbidden because it mixes code points outside the 7-bit ASCII range in both literal form and in escaped form.
 
+```
 let size = "Übergr\u{00F6}\u{00DF}e\n"
-
+```
 
 # Acknowledgements
 
