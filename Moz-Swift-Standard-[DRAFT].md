@@ -48,35 +48,29 @@ This document outlines the guidelines that Mozilla follows for Swift based devel
 ⛔ let diaeresis = "̈"
 
 // While most systems may render a standalone skin tone modifier as a block graphic,
-// the example below is still forbidden because it is a modifier that is not modifying
-// a character in the same string.
+// the example below is still forbidden because it is a modifier that is not 
+// modifying a character in the same string.
 ⛔ let skinToneType6 = "🏿"
 ```
 
 ### String Literals
 
-Unicode escape sequences (\u{????}) and literal code points (for example, Ü) outside the 7-bit ASCII range are never mixed in the same string.
-
-More specifically, string literals are either:
-
-* composed of a combination of Unicode code points written literally and/or single character escape sequences (such as \t, but not \u{????}), or
-* composed of 7-bit ASCII with any number of Unicode escape sequences and/or other escape sequences.
-
-The following example is correct because \n is allowed to be present among other Unicode code points.
+* Unicode escape sequences (\u{????}) and literal code points (for example, Ü) outside the 7-bit ASCII range are never mixed in the same string.
+* More specifically, string literals are either:
+  * composed of a combination of Unicode code points written literally and/or single character escape sequences (such as \t, but not \u{????}), or
+  * composed of 7-bit ASCII with any number of Unicode escape sequences and/or other escape sequences.
 
 ```swift
+// This example is correct because `\n` is allowed to be present among 
+// other Unicode code points.
 ✅ let size = "Übergröße\n"
-```
 
-The following example is allowed because it follows the rules above, but it is not preferred because the text is harder to read and understand compared to the string above.
-
-```swift
+//The following example is allowed because it follows the rules above, 
+// but it is not preferred because the text is harder to read and understand 
+// compared to the string above.
 ✅ let size = "\u{00DC}bergr\u{00F6}\u{00DF}e\n"
-```
 
-The example below is forbidden because it mixes code points outside the 7-bit ASCII range in both literal form and in escaped form.
-
-```swift
+//This example is forbidden because it mixes code points outside the 7-bit ASCII range in both literal form and in escaped form.
 ⛔ let size = "Übergr\u{00F6}\u{00DF}e\n"
 ```
 
@@ -84,30 +78,27 @@ The example below is forbidden because it mixes code points outside the 7-bit AS
 
 ### File Comments
 
-Comments describing the contents of a source file are optional. They are discouraged for files that contain only a single abstraction (such as a class declaration) — in those cases, the documentation comment on the abstraction itself should be sufficient (and sufficiently clear) and a file comment is only present if it provides additional useful information. File comments are allowed for files that contain multiple abstractions in order to document that grouping as a whole.
+* Comments describing the contents of a source file are optional. 
+* Top level file comments are discouraged for files that contain only a single abstraction (such as a class declaration) — in those cases, the documentation comment on the abstraction itself should be sufficient (and sufficiently clear) and a file comment is only present if it provides additional useful information.
+* File comments are allowed for files that contain multiple abstractions in order to document that grouping as a whole.
 
 ### Import Statements
 
 * A source file imports exactly the top-level modules that it needs; nothing more and nothing less.
 * If a source file uses definitions from both UIKit and Foundation, it imports both explicitly; it does not rely on the fact that some Apple frameworks transitively import others as an implementation detail.
-
 * Imports of whole modules are preferred to imports of individual declarations or submodules.
   * There is no automated tooling to resolve/organize imports.
   * Existing automated tooling (such as Xcode’s migrator) are less likely to work well on code that imports individual members because they are considered corner cases.
   * The prevailing style in Swift (based on official examples and community code) is to import entire modules.
+* Imports of individual declarations are permitted when importing the whole module would otherwise pollute the global namespace with top-level definitions (such as C interfaces). Use your best judgment in these situations.
+* Imports of submodules are permitted if the submodule exports functionality that is not available when importing the top-level module. For example, `UIKit.UIGestureRecognizerSubclass` must be imported explicitly to expose the methods that allow client code to subclass `UIGestureRecognizer` — those are not visible by importing UIKit alone.
+* Import statements are not line-wrapped.
+* Import statements are the first non-comment tokens in a source file. They are grouped in the following fashion, with the imports in each group ordered lexicographically and with exactly one blank line between each group:
+  1. Module/submodule imports not under test
+  2. Individual declaration imports (class, enum, func, struct, var)
+  3. Modules imported with @testable (only present in test sources)
 
-Imports of individual declarations are permitted when importing the whole module would otherwise pollute the global namespace with top-level definitions (such as C interfaces). Use your best judgment in these situations.
-
-Imports of submodules are permitted if the submodule exports functionality that is not available when importing the top-level module. For example, UIKit.UIGestureRecognizerSubclass must be imported explicitly to expose the methods that allow client code to subclass UIGestureRecognizer—those are not visible by importing UIKit alone.
-
-Import statements are not line-wrapped.
-
-Import statements are the first non-comment tokens in a source file. They are grouped in the following fashion, with the imports in each group ordered lexicographically and with exactly one blank line between each group:
-
-    Module/submodule imports not under test
-    Individual declaration imports (class, enum, func, struct, var)
-    Modules imported with @testable (only present in test sources)
-
+```swift
 import CoreLocation
 import MyThirdPartyModule
 import SpriteKit
@@ -116,7 +107,245 @@ import UIKit
 import func Darwin.C.isatty
 
 @testable import MyModuleUnderTest
+```
 
+### Type, Variable, and Function Declarations
+
+* In general, most source files should contain only one top-level type, especially when the type declaration is large. Exceptions are allowed when it makes sense to include multiple related types in a single file. For example,
+  * A class and its delegate protocol may be defined in the same file.
+  * A type and its *small* related helper types may be defined in the same file. This can be useful when using `fileprivate` to restrict certain functionality of the type and/or its helpers to only that file and not the rest of the module.
+* The order of types, variables, and functions in a source file, and the order of the members of those types, can have a great effect on readability. However, there is no single correct recipe for how to do it; different files and different types may order their contents in different ways. What is important is that each file and type uses **some logical order,** which its maintainer could explain if asked. For example, new methods are not just habitually added to the end of the type, as that would yield “chronological by date added” ordering, which is not, for the purposes of reading code, a logical ordering.
+* When deciding on the logical order of members, it is helpful for readers and future writers to use `// MARK:` comments to provide descriptions for that grouping. These comments are also interpreted by Xcode and provide bookmarks in the source window’s navigation bar. (Likewise, `// MARK: - `, written with a hyphen before the description, causes Xcode to insert a divider before the menu item.)
+
+```swift
+class MovieRatingViewController: UIViewController {
+
+  // MARK: - View controller lifecycle methods
+
+  override func viewDidLoad() {
+    // ...
+  }
+
+  override func viewWillAppear(_ animated: Bool) {
+    // ...
+  }
+
+  // MARK: - Movie rating manipulation methods
+
+  @objc private func ratingStarWasTapped(_ sender: UIButton?) {
+    // ...
+  }
+}
+```
+* A suggested ordering would look like:
+  1. UI Elements
+  2. Properties
+  3. Initializers
+  4. View lifecycle
+  5. Methods
+  6. Helper Functions
+
+### Overloaded Declarations
+
+* When a type has multiple initializers or subscripts, or a file/type has multiple functions with the same base name (though perhaps with different argument labels), *and* when these overloads appear in the same type or extension scope, they appear sequentially with no other code in between.
+
+### Type Extensions
+
+* Extensions can be used to organize functionality of a type across multiple "units." As with member order, the organizational structure/grouping you choose can have a great effect on readability; you must use some logical organizational structure that you could explain to a reviewer if asked.
+* Types inheriting from some protocols (such as `UITableViewDataSource`) whose functionality can logically be defined in the same file, should have these blocks of code in an extension for easier navigation, readability, and separation of responsibility.
+
+## General Formatting
+
+### Column Limit
+
+* Swift code has a column limit of 100 characters. Except as noted below, any line that would exceed this limit must be line-wrapped as described in Line-Wrapping.
+
+Exceptions:
+1. Lines where obeying the column limit is not possible without breaking a meaningful unit of text that should not be broken (for example, a long URL in a comment).
+2. `import` statements.
+3. Code generated by another tool.
+
+### Braces
+
+* In general, braces follow Kernighan and Ritchie (K&R) style for non-empty blocks with exceptions for Swift-specific constructs and rules:
+  * There is no line break before the opening brace ({), unless required by application of the rules in Line-Wrapping.
+  * There is a line break after the opening brace ({), except
+    * in closures, where the signature of the closure is placed on the same line as the curly brace, if it fits, and a line break follows the `in` keyword.
+    * where it may be omitted as described in One Statement Per Line.
+    * empty blocks may be written as `{ }`.
+  * There is no line break before the closing brace (}).
+  * There is a line break after the closing brace (}), if and only if that brace terminates a statement or the body of a declaration. For example, an else block is written `} else {` with both braces on the same line.
+
+### Semicolons
+
+* Semicolons (;) are not used, either to terminate or separate statements. In other words, the only location where a semicolon may appear is inside a string literal or a comment.
+```swift
+    func printSum(_ a: Int, _ b: Int) {
+✅      let sum = a + b
+⛔      let sum = a + b;
+✅      print(sum)
+⛔      print(sum);
+    }
+```
+
+### One Statement Per Line
+
+* There is at most one statement per line, and each statement is followed by a line break, except when the line ends with a block that also contains zero or one statements.
+
+```swift
+guard let value = value else { return 0 }
+
+defer { file.close() }
+
+switch someEnum {
+case .first: return 5
+case .second: return 10
+case .third: return 20
+}
+
+let squares = numbers.map { $0 * $0 }
+
+var someProperty: Int {
+  get { return otherObject.property }
+  set { otherObject.property = newValue }
+}
+
+var someProperty: Int { return otherObject.somethingElse() }
+
+required init?(coder aDecoder: NSCoder) { fatalError("no coder") }
+```
+
+* Wrapping the body of a single-statement block onto its own line is always allowed. Exercise best judgment when deciding whether to place a conditional statement and its body on the same line. For example, single line conditionals work well for early-return and basic cleanup tasks, but less so when the body contains a function call with significant logic. *When in doubt, write it as a multi-line statement.*
+
+### Line Wrapping
+
+Line-wrapping is the activity of dividing code into multiple lines that might otherwise legally occupy a single line.
+
+For the purposes of Mozilla Swift style, many declarations (such as type declarations and function declarations) and other expressions (like function calls) can be partitioned into breakable units that are separated by unbreakable delimiting token sequences.
+
+As an example, consider the following complex function declaration, which needs to be line-wrapped:
+
+```swift
+public func index<Elements: Collection, Element>(of element: Element, in collection: Elements) -> Elements.Index? where Elements.Element == Element, Element: Equatable {
+  // ...
+}
+```
+
+This declaration is split as follows (scroll horizontally if necessary to see the full example). Unbreakable token sequences are indicated in orange; breakable sequences are indicated in blue.
+
+1: `public func index<` 2: `Elements: Collection, Element` 3: `>(` 4: `of element: Element, in collection: Elements` 5: `) ->` 6: `Elements.Index?` 7: `where` 8: `Elements.Element == Element, Element: Equatable` {...
+
+1. The unbreakable token sequence up through the open angle bracket (<) that begins the generic argument list.
+2. The breakable list of generic arguments.
+3. The unbreakable token sequence (>() that separates the generic arguments from the formal arguments.
+4. The breakable comma-delimited list of formal arguments.
+5. The unbreakable token-sequence from the closing parenthesis ()) up through the arrow (->) that precedes the return type.
+6. The breakable return type.
+7. The unbreakable where keyword that begins the generic constraints list.
+8. The breakable comma-delimited list of generic constraints.
+
+Using these concepts, the cardinal rules of Mozilla Swift style for line-wrapping are:
+
+1. If the entire declaration, statement, or expression fits on one line, then do that.
+2. Comma-delimited lists are only laid out in one direction: horizontally or vertically. In other words, all elements must fit on the same line, or each element must be on its own line. A horizontally-oriented list does not contain any line breaks, even before the first element or after the last element. Except in control flow statements, a vertically-oriented list contains a line break before the first element and after each element.
+3. A continuation line starting with an unbreakable token sequence is indented at the same level as the original line.
+4. A continuation line that is part of a vertically-oriented comma-delimited list is indented exactly +2 from the original line.
+5. When an open curly brace ({) follows a line-wrapped declaration or expression, it is on the same line as the final continuation line unless that line is indented at +2 from the original line. In that case, the brace is placed on its own line, to avoid the continuation lines from blending visually with the body of the subsequent block.
+
+```swift
+✅    public func index<Elements: Collection, Element>(
+✅      of element: Element,
+✅      in collection: Elements
+✅    ) -> Elements.Index?
+✅    where
+✅      Elements.Element == Element,
+✅      Element: Equatable
+✅    {  // GOOD.
+✅      for current in elements {
+✅        // ...
+✅      }
+✅    }
+
+⛔    public func index<Elements: Collection, Element>(
+⛔      of element: Element,
+⛔      in collection: Elements
+⛔    ) -> Elements.Index?
+⛔    where
+⛔      Elements.Element == Element,
+⛔      Element: Equatable {  // AVOID.
+⛔      for current in elements {
+⛔        // ...
+⛔      }
+⛔    }
+```
+
+For declarations that contain a where clause followed by generic constraints, additional rules apply:
+
+1. If the generic constraint list exceeds the column limit when placed on the same line as the return type, then a line break is first inserted before the where keyword and the where keyword is indented at the same level as the original line.
+2. If the generic constraint list still exceeds the column limit after inserting the line break above, then the constraint list is oriented vertically with a line break after the where keyword and a line break after the final constraint.
+
+Concrete examples of this are shown in the relevant subsections below.
+
+This line-wrapping style ensures that the different parts of a declaration are *quickly and easily identifiable to the reader* by using indentation and line breaks, while also preserving the same indentation level for those parts throughout the file. Specifically, it prevents the zig-zag effect that would be present if the arguments are indented based on opening parentheses, as is common in other languages:
+
+```swift
+public func index<Elements: Collection, Element>(of element: Element,  // AVOID.
+                                                 in collection: Elements) -> Elements.Index?
+    where Elements.Element == Element, Element: Equatable {
+  doSomething()
+}
+```
+
+#### Function Declarations
+
+`modifiers func name(` `formal arguments` `)` {
+
+`modifiers func name(` `formal arguments` `) ->` `result` {
+
+`modifiers func name<generic arguments>(formal arguments) throws ->result{
+
+`modifiers func name<generic arguments>(formal arguments) throws ->resultwheregeneric constraints{
+
+Applying the rules above from left to right gives us the following line-wrapping:
+
+public func index<Elements: Collection, Element>(
+  of element: Element,
+  in collection: Elements
+) -> Elements.Index? where Elements.Element == Element, Element: Equatable {
+  for current in elements {
+    // ...
+  }
+}
+
+Function declarations in protocols that are terminated with a closing parenthesis ()) may place the parenthesis on the same line as the final argument or on its own line.
+
+public protocol ContrivedExampleDelegate {
+  func contrivedExample(
+    _ contrivedExample: ContrivedExample,
+    willDoSomethingTo someValue: SomeValue)
+}
+
+public protocol ContrivedExampleDelegate {
+  func contrivedExample(
+    _ contrivedExample: ContrivedExample,
+    willDoSomethingTo someValue: SomeValue
+  )
+}
+
+If types are complex and/or deeply nested, individual elements in the arguments/constraints lists and/or the return type may also need to be wrapped. In these rare cases, the same line-wrapping rules apply to those parts as apply to the declaration itself.
+
+public func performanceTrackingIndex<Elements: Collection, Element>(
+  of element: Element,
+  in collection: Elements
+) -> (
+  Element.Index?,
+  PerformanceTrackingIndexStatistics.Timings,
+  PerformanceTrackingIndexStatistics.SpaceUsed
+) {
+  // ...
+}
+
+However, typealiases or some other means are often a better way to simplify complex declarations whenever possible.
 
 
 # Acknowledgements
