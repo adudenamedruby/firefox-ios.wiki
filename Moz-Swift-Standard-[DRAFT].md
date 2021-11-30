@@ -5,9 +5,9 @@ let skinToneType6 = "\u{1F3FF}"
 
 <div style="background-color: rgb(50, 50, 50);">
 
-``python
+```python
 print("Yo!")
-``
+```
 
 </div>
 
