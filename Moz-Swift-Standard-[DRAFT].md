@@ -1,3 +1,8 @@
+```swift
+let diaeresis = "\u{0308}"
+let skinToneType6 = "\u{1F3FF}"
+```
+
 This document outlines the guidelines that Mozilla follows for Swift based development. It is a living document, and will change over time. One thing to point out before diving into the particulars: it should be understood that you should never make your code less readable simply out of fear that some programs might not handle the code correctly. If that should happen, the underlying assumption should be that those programs are faulty and must be updated.
 
 **It is our understanding that in software development, code is read more that it is written, and therefore, a style-guide's mission is to ensure and increase the readability and the clarity of written code.**
@@ -43,12 +48,11 @@ let skinToneType6 = "\u{1F3FF}"
 
 If the umlaut were included in the string literally, it would combine with the preceding quotation mark, impairing readability. Likewise, while most systems may render a standalone skin tone modifier as a block graphic, the example below is still forbidden because it is a modifier that is not modifying a character in the same string.
 
-<div style="background-color: rgb(50, 50, 50);">
+
 ```swift
 let diaeresis = "̈"
 let skinToneType6 = "🏿"
 ```
-</div>
 
 ## String Literals
 
