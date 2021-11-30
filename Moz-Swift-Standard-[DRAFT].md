@@ -2,7 +2,7 @@
 let size = "Übergröße"
 let shrug = "🤷🏿‍️"
 ```
-| firste header | second header |
+| |  |
 | ------------- | ------------- |
 | ✅ | ```swift<br>let size = "Übergröße"|
 
