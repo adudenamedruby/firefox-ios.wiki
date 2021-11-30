@@ -1,4 +1,4 @@
-```swift
+```swift bg:red
 let diaeresis = "\u{0308}"
 let skinToneType6 = "\u{1F3FF}"
 ```
