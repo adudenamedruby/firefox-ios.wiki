@@ -7,6 +7,6 @@
 * A file that adds multiple extensions to a type `MyType` that add conformances, nested types, or other functionality to a type can be named more generally, as long as it is prefixed with `MyType+` (for example, (`MyType+Additions.swift`)
 * A file containing related declarations that are not otherwise scoped under a common type or namespace (such as a collection of global mathematical functions) can be named descriptively; for example, Math.swift.
 
-## File Encoding
+### File Encoding
 
 * Source files are encoded in UTF-8.
