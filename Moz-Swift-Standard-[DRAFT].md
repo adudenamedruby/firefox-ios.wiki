@@ -302,12 +302,13 @@ public func index<Elements: Collection, Element>(of element: Element,  // AVOID.
 
 `modifiers func name(` `formal arguments` `) ->` `result` {
 
-`modifiers func name<generic arguments>(formal arguments) throws ->result{
+`modifiers func name<` `generic arguments` `>(` `formal arguments` `) throws ->` `result` {
 
-`modifiers func name<generic arguments>(formal arguments) throws ->resultwheregeneric constraints{
+`modifiers func name<` `generic arguments` `>(` `formal arguments` `) throws ->` `result` `where` `generic constraints` {
 
 Applying the rules above from left to right gives us the following line-wrapping:
 
+```swift
 public func index<Elements: Collection, Element>(
   of element: Element,
   in collection: Elements
@@ -316,24 +317,21 @@ public func index<Elements: Collection, Element>(
     // ...
   }
 }
+```
 
 Function declarations in protocols that are terminated with a closing parenthesis ()) may place the parenthesis on the same line as the final argument or on its own line.
 
+```swift
 public protocol ContrivedExampleDelegate {
   func contrivedExample(
     _ contrivedExample: ContrivedExample,
     willDoSomethingTo someValue: SomeValue)
 }
-
-public protocol ContrivedExampleDelegate {
-  func contrivedExample(
-    _ contrivedExample: ContrivedExample,
-    willDoSomethingTo someValue: SomeValue
-  )
-}
+```
 
 If types are complex and/or deeply nested, individual elements in the arguments/constraints lists and/or the return type may also need to be wrapped. In these rare cases, the same line-wrapping rules apply to those parts as apply to the declaration itself.
 
+```swift
 public func performanceTrackingIndex<Elements: Collection, Element>(
   of element: Element,
   in collection: Elements
@@ -344,9 +342,163 @@ public func performanceTrackingIndex<Elements: Collection, Element>(
 ) {
   // ...
 }
+```
 
 However, typealiases or some other means are often a better way to simplify complex declarations whenever possible.
 
+#### Type and Extension Declarations
+
+The examples below apply equally to class, struct, enum, extension, and protocol (with the obvious exception that all but the first do not have superclasses in their inheritance list, but they are otherwise structurally similar).
+
+`modifiers class Name` {
+
+`modifiers class Name:` `superclass and protocols` {
+
+`modifiers class Name<` `generic arguments` `>:` `superclass and protocols` {
+
+`modifiers class Name<` `generic arguments` `>:` `superclass and protocols` `where` `generic constraints` {
+
+```swift
+class MyClass:
+  MySuperclass,
+  MyProtocol,
+  SomeoneElsesProtocol,
+  SomeFrameworkProtocol
+{
+  // ...
+}
+
+class MyContainer<Element>:
+  MyContainerSuperclass,
+  MyContainerProtocol,
+  SomeoneElsesContainerProtocol,
+  SomeFrameworkContainerProtocol
+{
+  // ...
+}
+
+class MyContainer<BaseCollection>:
+  MyContainerSuperclass,
+  MyContainerProtocol,
+  SomeoneElsesContainerProtocol,
+  SomeFrameworkContainerProtocol
+where BaseCollection: Collection {
+  // ...
+}
+
+class MyContainer<BaseCollection>:
+  MyContainerSuperclass,
+  MyContainerProtocol,
+  SomeoneElsesContainerProtocol,
+  SomeFrameworkContainerProtocol
+where
+  BaseCollection: Collection,
+  BaseCollection.Element: Equatable,
+  BaseCollection.Element: SomeOtherProtocolOnlyUsedToForceLineWrapping
+{
+  // ...
+}
+```
+
+#### Function Calls
+
+When a function call is line-wrapped, each argument is written on its own line, indented +2 from the original line.
+
+As with function declarations, if the function call terminates its enclosing statement and ends with a closing parenthesis ()) (that is, it has no trailing closure), then the parenthesis may be placed either on the same line as the final argument or on its own line.
+
+```swift
+let index = index(
+  of: veryLongElementVariableName,
+  in: aCollectionOfElementsThatAlsoHappensToHaveALongName)
+
+let index = index(
+  of: veryLongElementVariableName,
+  in: aCollectionOfElementsThatAlsoHappensToHaveALongName
+)
+```
+
+If the function call ends with a trailing closure and the closure’s signature must be wrapped, then place it on its own line and wrap the argument list in parentheses to distinguish it from the body of the closure below it.
+
+```swift
+someAsynchronousAction.execute(withDelay: howManySeconds, context: actionContext) {
+  (context, completion) in
+  doSomething(withContext: context)
+  completion()
+}
+```
+
+#### Control Flow Statements
+
+When a control flow statement (such as `if`, `guard`, `while`, or `for`) is wrapped, the first continuation line is indented to the same position as the token following the control flow keyword. Additional continuation lines are indented at that same position if they are syntactically parallel elements, or in +2 increments from that position if they are syntactically nested.
+
+The open brace ({) preceding the body of the control flow statement can either be placed on the same line as the last continuation line or on the next line, at the same indentation level as the beginning of the statement. 
+
+
+```swift
+if aBooleanValueReturnedByAVeryLongOptionalThing() &&
+   aDifferentBooleanValueReturnedByAVeryLongOptionalThing() &&
+   yetAnotherBooleanValueThatContributesToTheWrapping() {
+  doSomething()
+}
+
+if aBooleanValueReturnedByAVeryLongOptionalThing() &&
+   aDifferentBooleanValueReturnedByAVeryLongOptionalThing() &&
+   yetAnotherBooleanValueThatContributesToTheWrapping()
+{
+  doSomething()
+}
+
+if let value = aValueReturnedByAVeryLongOptionalThing(),
+   let value2 = aDifferentValueReturnedByAVeryLongOptionalThing() {
+  doSomething()
+}
+
+if let value = aValueReturnedByAVeryLongOptionalThing(),
+   let value2 = aDifferentValueReturnedByAVeryLongOptionalThingThatForcesTheBraceToBeWrapped()
+{
+  doSomething()
+}
+
+for element in collection
+    where element.happensToHaveAVeryLongPropertyNameThatYouNeedToCheck {
+  doSomething()
+}
+
+// For guard statements, the `else {` must be kept together, either on the same line 
+// or on the next line. If the else is a single line of code, it is preferable to 
+// keep it in one line. If the else block contains multiple lines of code, these
+// should be broken up.
+guard let value = aValueReturnedByAVeryLongOptionalThing() else { return }
+
+guard let value = aValueReturnedByAVeryLongOptionalThing(),
+      let value2 = aDifferentValueReturnedByAVeryLongOptionalThing()
+else { doSomething() }
+
+guard let value = aValueReturnedByAVeryLongOptionalThing(),
+      aBooleanValueReturnedByAnotherThing(using: value)
+else {
+    doSomething()
+    doSomethingElse()
+    return
+}
+```
+
+#### Other Expressions
+
+When line-wrapping other expressions that are not function calls (as described above), the second line (the one immediately following the first break) is indented exactly +2 from the original line.
+
+When there are multiple continuation lines, indentation may be varied in increments of +2 as needed. In general, two continuation lines use the same indentation level if and only if they begin with syntactically parallel elements. However, if there are many continuation lines caused by long wrapped expressions, consider splitting them into multiple statements using temporary variables when possible.
+
+```swift
+✅  let result = anExpression + thatIsMadeUpOf * aLargeNumber +
+✅    ofTerms / andTherefore % mustBeWrapped + (
+✅      andWeWill - keepMakingItLonger * soThatWeHave / aContrivedExample)
+
+
+⛔  let result = anExpression + thatIsMadeUpOf * aLargeNumber +
+⛔      ofTerms / andTherefore % mustBeWrapped + (
+⛔          andWeWill - keepMakingItLonger * soThatWeHave / aContrivedExample)
+```
 
 # Acknowledgements
 
