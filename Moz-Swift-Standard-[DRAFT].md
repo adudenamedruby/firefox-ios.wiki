@@ -253,18 +253,19 @@ Using these concepts, the cardinal rules of Mozilla Swift style for line-wrappin
 5. When an open curly brace ({) follows a line-wrapped declaration or expression, it is on the same line as the final continuation line unless that line is indented at +2 from the original line. In that case, the brace is placed on its own line, to avoid the continuation lines from blending visually with the body of the subsequent block.
 
 ```swift
-✅    public func index<Elements: Collection, Element>(
-✅      of element: Element,
-✅      in collection: Elements
-✅    ) -> Elements.Index?
-✅    where
-✅      Elements.Element == Element,
-✅      Element: Equatable
-✅    {  // GOOD.
-✅      for current in elements {
-✅        // ...
-✅      }
-✅    }
+✅
+    public func index<Elements: Collection, Element>(
+      of element: Element,
+      in collection: Elements
+    ) -> Elements.Index?
+    where
+      Elements.Element == Element,
+      Element: Equatable
+    {  // GOOD.
+      for current in elements {
+        // ...
+      }
+    }
 
 ⛔    public func index<Elements: Collection, Element>(
 ⛔      of element: Element,
@@ -289,6 +290,7 @@ Concrete examples of this are shown in the relevant subsections below.
 This line-wrapping style ensures that the different parts of a declaration are *quickly and easily identifiable to the reader* by using indentation and line breaks, while also preserving the same indentation level for those parts throughout the file. Specifically, it prevents the zig-zag effect that would be present if the arguments are indented based on opening parentheses, as is common in other languages:
 
 ```swift
+⛔
 public func index<Elements: Collection, Element>(of element: Element,  // AVOID.
                                                  in collection: Elements) -> Elements.Index?
     where Elements.Element == Element, Element: Equatable {
@@ -309,6 +311,7 @@ public func index<Elements: Collection, Element>(of element: Element,  // AVOID.
 Applying the rules above from left to right gives us the following line-wrapping:
 
 ```swift
+✅
 public func index<Elements: Collection, Element>(
   of element: Element,
   in collection: Elements
@@ -322,6 +325,7 @@ public func index<Elements: Collection, Element>(
 Function declarations in protocols that are terminated with a closing parenthesis ()) may place the parenthesis on the same line as the final argument or on its own line.
 
 ```swift
+✅
 public protocol ContrivedExampleDelegate {
   func contrivedExample(
     _ contrivedExample: ContrivedExample,
@@ -332,6 +336,7 @@ public protocol ContrivedExampleDelegate {
 If types are complex and/or deeply nested, individual elements in the arguments/constraints lists and/or the return type may also need to be wrapped. In these rare cases, the same line-wrapping rules apply to those parts as apply to the declaration itself.
 
 ```swift
+✅
 public func performanceTrackingIndex<Elements: Collection, Element>(
   of element: Element,
   in collection: Elements
@@ -359,6 +364,7 @@ The examples below apply equally to class, struct, enum, extension, and protocol
 `modifiers class Name<` `generic arguments` `>:` `superclass and protocols` `where` `generic constraints` {
 
 ```swift
+✅
 class MyClass:
   MySuperclass,
   MyProtocol,
@@ -407,6 +413,7 @@ When a function call is line-wrapped, each argument is written on its own line, 
 As with function declarations, if the function call terminates its enclosing statement and ends with a closing parenthesis ()) (that is, it has no trailing closure), then the parenthesis may be placed either on the same line as the final argument or on its own line.
 
 ```swift
+✅
 let index = index(
   of: veryLongElementVariableName,
   in: aCollectionOfElementsThatAlsoHappensToHaveALongName)
@@ -420,6 +427,7 @@ let index = index(
 If the function call ends with a trailing closure and the closure’s signature must be wrapped, then place it on its own line and wrap the argument list in parentheses to distinguish it from the body of the closure below it.
 
 ```swift
+✅
 someAsynchronousAction.execute(withDelay: howManySeconds, context: actionContext) {
   (context, completion) in
   doSomething(withContext: context)
@@ -435,6 +443,7 @@ The open brace ({) preceding the body of the control flow statement can either b
 
 
 ```swift
+✅
 if aBooleanValueReturnedByAVeryLongOptionalThing() &&
    aDifferentBooleanValueReturnedByAVeryLongOptionalThing() &&
    yetAnotherBooleanValueThatContributesToTheWrapping() {
@@ -490,15 +499,241 @@ When line-wrapping other expressions that are not function calls (as described a
 When there are multiple continuation lines, indentation may be varied in increments of +2 as needed. In general, two continuation lines use the same indentation level if and only if they begin with syntactically parallel elements. However, if there are many continuation lines caused by long wrapped expressions, consider splitting them into multiple statements using temporary variables when possible.
 
 ```swift
-✅  let result = anExpression + thatIsMadeUpOf * aLargeNumber +
-✅    ofTerms / andTherefore % mustBeWrapped + (
-✅      andWeWill - keepMakingItLonger * soThatWeHave / aContrivedExample)
+✅   let result = anExpression + thatIsMadeUpOf * aLargeNumber +
+✅     ofTerms / andTherefore % mustBeWrapped + (
+✅       andWeWill - keepMakingItLonger * soThatWeHave / aContrivedExample)
 
-
-⛔  let result = anExpression + thatIsMadeUpOf * aLargeNumber +
-⛔      ofTerms / andTherefore % mustBeWrapped + (
-⛔          andWeWill - keepMakingItLonger * soThatWeHave / aContrivedExample)
+⛔   let result = anExpression + thatIsMadeUpOf * aLargeNumber +
+⛔       ofTerms / andTherefore % mustBeWrapped + (
+⛔           andWeWill - keepMakingItLonger * soThatWeHave / aContrivedExample)
 ```
+#### Horizontal Whitespace
+
+> Terminology note: In this section, horizontal whitespace refers to interior space. These rules are never interpreted as requiring or forbidding additional space at the start of a line.
+
+Beyond where required by the language or other style rules, and apart from literals and comments, a single Unicode space also appears in the following places only:
+
+1. Separating any reserved word starting a conditional or switch statement (such as if, guard, while, or switch) from the expression that follows it if that expression starts with an open parenthesis (().
+
+```swift
+✅      if (x == 0 && y == 0) || z == 0 {
+✅          // ...
+✅      }
+
+⛔      if(x == 0 && y == 0) || z == 0 {
+⛔          // ...
+⛔      }
+```
+
+2. Before any closing curly brace (}) that follows code on the same line, before any open curly brace ({), and after any open curly brace ({) that is followed by code on the same line.
+
+```swift
+✅      let nonNegativeCubes = numbers.map { $0 * $0 * $0 }.filter { $0 >= 0 }
+
+⛔      let nonNegativeCubes = numbers.map { $0 * $0 * $0 } .filter { $0 >= 0 }
+⛔      let nonNegativeCubes = numbers.map{$0 * $0 * $0}.filter{$0 >= 0}
+```
+3. *On both sides* of any binary or ternary operator, including the “operator-like” symbols described below, with exceptions noted at the end:
+
+```swift
+        // The = sign used in assignment, initialization of variables/properties,
+        // and default arguments in functions.
+✅      var x = 5
+
+✅      func sum(_ numbers: [Int], initialValue: Int = 0) {
+✅          // ...
+✅      }
+
+⛔      var x=5
+
+⛔      func sum(_ numbers: [Int], initialValue: Int=0) {
+⛔          // ...
+⛔      }
+
+        // The ampersand (&) in a protocol composition type.
+✅      func sayHappyBirthday(to person: NameProviding & AgeProviding) {
+✅          // ...
+✅      }
+
+⛔      func sayHappyBirthday(to person: NameProviding&AgeProviding) {
+⛔          // ...
+⛔      }
+
+        // The operator symbol in a function declaring/implementing that operator.
+✅      static func == (lhs: MyType, rhs: MyType) -> Bool {
+✅          // ...
+✅      }
+
+⛔      static func ==(lhs: MyType, rhs: MyType) -> Bool {
+⛔          // ...
+⛔      }
+
+        // The arrow (->) preceding the return type of a function.
+✅      func sum(_ numbers: [Int]) -> Int {
+✅          // ...
+✅      }
+
+⛔      func sum(_ numbers: [Int])->Int {
+⛔          // ...
+⛔      }
+
+        // Exception: There is no space on either side of the dot (.) used to
+        // reference value and type members.
+✅      let width = view.bounds.width
+
+⛔      let width = view . bounds . width
+
+        // Exception: There is no space on either side of the ..< or ... operators 
+        // used in range expressions.
+✅      for number in 1...5 {
+✅          // ...
+✅      }
+
+✅      let substring = string[index..<string.endIndex]
+
+⛔      for number in 1 ... 5 {
+⛔          // ...
+⛔      }
+
+⛔      let substring = string[index ..< string.endIndex]
+```
+
+4. After, but not before, the comma (,) in parameter lists and in tuple/array/dictionary literals.
+```swift
+✅    let numbers = [1, 2, 3]
+
+⛔    let numbers = [1,2,3]
+⛔    let numbers = [1 ,2 ,3]
+⛔    let numbers = [1 , 2 , 3]
+```
+
+5. After, but not before, the colon (:) in
+
+```swift
+        // Superclass/protocol conformance lists and generic constraints.
+✅      struct HashTable: Collection {
+✅          // ...
+✅      }
+
+✅      struct AnyEquatable<Wrapped: Equatable>: Equatable {
+✅          // ...
+✅      }
+
+⛔      struct HashTable : Collection {
+⛔          // ...
+⛔      }
+
+⛔      struct AnyEquatable<Wrapped : Equatable> : Equatable {
+⛔          // ...
+⛔      }
+
+        // Function argument labels and tuple element labels.
+✅      let tuple: (x: Int, y: Int)
+
+✅      func sum(_ numbers: [Int]) {
+✅          // ...
+✅      }
+
+⛔      let tuple: (x:Int, y:Int)
+⛔      let tuple: (x : Int, y : Int)
+
+⛔      func sum(_ numbers:[Int]) {
+⛔          // ...
+⛔      }
+
+⛔      func sum(_ numbers : [Int]) {
+⛔          // ...
+⛔      }
+
+        // Variable/property declarations with explicit types.
+✅      let number: Int = 5
+
+⛔      let number:Int = 5
+⛔      let number : Int = 5
+
+        // Shorthand dictionary type names.
+✅      var nameAgeMap: [String: Int] = []
+
+⛔      var nameAgeMap: [String:Int] = []
+⛔      var nameAgeMap: [String : Int] = []
+
+        // Dictionary literals.
+✅      let nameAgeMap = ["Ed": 40, "Timmy": 9]
+
+⛔      let nameAgeMap = ["Ed":40, "Timmy":9]
+⛔      let nameAgeMap = ["Ed" : 40, "Timmy" : 9]
+```
+
+6. At least two spaces before and exactly one space after the double slash (//) that begins an end-of-line comment.
+
+```swift
+✅    let initialFactor = 2  // Warm up the modulator.
+
+⛔    let initialFactor = 2 //    Warm up the modulator.
+```
+
+7. Outside, but not inside, the brackets of an array or dictionary literals and the parentheses of a tuple literal.
+
+```swift
+✅    let numbers = [1, 2, 3]
+
+⛔    let numbers = [ 1, 2, 3 ]
+```
+
+#### Horizontal Alignment
+
+> Terminology note: Horizontal alignment is the practice of adding a variable number of additional spaces in your code with the goal of making certain tokens appear directly below certain other tokens on previous lines.
+
+Horizontal alignment is forbidden except when writing obviously tabular data where omitting the alignment would be harmful to readability. In other cases (for example, lining up the types of stored property declarations in a struct or class), horizontal alignment is an invitation for maintenance problems if a new member is introduced that requires every other member to be realigned.
+
+```swift
+✅    struct DataPoint {
+✅        var value: Int
+✅        var primaryColor: UIColor
+✅    }
+
+⛔  struct DataPoint {
+⛔      var value:        Int
+⛔      var primaryColor: UIColor
+⛔  }
+```
+
+#### Vertical Whitespace
+
+A single blank line appears in the following locations:
+
+1. Between consecutive members of a type: properties, initializers, methods, enum cases, and nested types, except that:
+   1. A blank line is optional between two consecutive stored properties or two enum cases whose declarations fit entirely on a single line. Such blank lines can be used to create logical groupings of these declarations.
+   2. A blank line is optional between two extremely closely related properties that do not otherwise meet the criterion above; for example, a private stored property and a related public computed property.
+2. Only as needed between statements to organize code into logical subsections.
+3. Optionally before the first member or after the last member of a type (neither is encouraged nor discouraged).
+4. Anywhere explicitly required by other sections of this document.
+
+*Multiple* blank lines are permitted, but never required (nor encouraged). If you do use multiple consecutive blank lines, do so consistently throughout your code base.
+
+#### Parentheses
+
+Parentheses are not used around the top-most expression that follows an if, guard, while, or switch keyword.
+
+```swift
+✅  if x == 0 {
+✅    print("x is zero")
+✅  }
+
+✅  if (x == 0 || y == 1) && z == 2 {
+✅    print("...")
+✅  }
+
+⛔  if (x == 0) {
+⛔        print("x is zero")
+⛔  }
+
+⛔  if ((x == 0 || y == 1) && z == 2) {
+⛔      print("...")
+⛔  }
+```
+
+Optional grouping parentheses are omitted only when the author and the reviewer agree that there is no reasonable chance that the code will be misinterpreted without them, nor that they would have made the code easier to read. It is not reasonable to assume that every reader has the entire Swift operator precedence table memorized.
 
 # Acknowledgements
 
