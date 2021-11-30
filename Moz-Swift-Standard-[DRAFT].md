@@ -1,6 +1,6 @@
 # Source File Basics
 
-### File Names
+## File Names
 
 * The name of a source file should reflect the primary entity found in that file, regardless of what type of entity it is. So a file containing a single type `MyType` is named `MyType.swift`
 * A file containing a type MyType along with some top-level helper functions/types should also be named `MyType.swift` because the top-level helpers are not the primary entity.
@@ -8,15 +8,15 @@
 * A file that adds multiple extensions to a type `MyType` that add conformances, nested types, or other functionality to a type can be named more generally, as long as it is prefixed with `MyType+` (for example, (`MyType+Additions.swift`)
 * A file containing related declarations that are not otherwise scoped under a common type or namespace (such as a collection of global mathematical functions) can be named descriptively; for example, Math.swift.
 
-### File Encoding
+## File Encoding
 
 * Source files are encoded in UTF-8.
 
-### Special Escape Sequences
+## Special Escape Sequences
 
 For any character that has a special escape sequence (\t, \n, \r, \", \', \\, and \0), that sequence should be used rather than its equivalent Unicode (e.g., \u{000a}) escape sequence.
 
-### Invisible Characters and Modifiers
+## Invisible Characters and Modifiers
 
 Invisible characters (ie. the zero width space, other control characters that *do not affect* the graphical representation of a string) should always be written as Unicode escape sequences for clarity.
 
