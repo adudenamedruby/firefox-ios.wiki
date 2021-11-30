@@ -3,7 +3,7 @@ let diaeresis = "\u{0308}"
 let skinToneType6 = "\u{1F3FF}"
 ```
 
-<div style="background-color: rgb(50, 50, 50);">
+<div style="background-color: rgb(0, 0, 0);">
 
 ```python
 print("Yo!")
