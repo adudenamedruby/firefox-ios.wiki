@@ -45,7 +45,7 @@ let skinToneType6 = "\u{1F3FF}"
 If the umlaut were included in the string literally, it would combine with the preceding quotation mark, impairing readability. Likewise, while most systems may render a standalone skin tone modifier as a block graphic, the example below is still forbidden because it is a modifier that is not modifying a character in the same string.
 
 ```
-Should not do:
+⛔ 
 let diaeresis = "̈"
 let skinToneType6 = "🏿"
 ```
