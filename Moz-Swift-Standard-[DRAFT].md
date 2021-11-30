@@ -1,14 +1,3 @@
-```swift
-let diaeresis = "\u{0308}"
-let skinToneType6 = "\u{1F3FF}"
-```
-
-<pre><span style="background-color:yellow"><code>int foo (void) {
-    int i;
-}
-</code></span></pre>
-
-
 This document outlines the guidelines that Mozilla follows for Swift based development. It is a living document, and will change over time. One thing to point out before diving into the particulars: it should be understood that you should never make your code less readable simply out of fear that some programs might not handle the code correctly. If that should happen, the underlying assumption should be that those programs are faulty and must be updated.
 
 **It is our understanding that in software development, code is read more that it is written, and therefore, a style-guide's mission is to ensure and increase the readability and the clarity of written code.**
@@ -39,7 +28,8 @@ Control characters, combining characters, and variation selectors that *do affec
 
 The strings below are well-formed because the umlauts and variation selectors associate with neighboring characters in the string. The second example is in fact composed of five Unicode scalars, but they are unescaped because the specific combination is rendered as a single character.
 
-```
+```swift
+✅ 
 let size = "Übergröße"
 let shrug = "🤷🏿‍️"
 ```
@@ -47,7 +37,7 @@ let shrug = "🤷🏿‍️"
 In the example below, the umlaut and variation selector are in strings by themselves, so they are escaped.
 
 ```swift 
-Should do:
+✅ 
 let diaeresis = "\u{0308}"
 let skinToneType6 = "\u{1F3FF}"
 ```
@@ -56,6 +46,7 @@ If the umlaut were included in the string literally, it would combine with the p
 
 
 ```swift
+⛔ 
 let diaeresis = "̈"
 let skinToneType6 = "🏿"
 ```
@@ -71,19 +62,22 @@ More specifically, string literals are either:
 
 The following example is correct because \n is allowed to be present among other Unicode code points.
 
-```
+```swift
+✅ 
 let size = "Übergröße\n"
 ```
 
 The following example is allowed because it follows the rules above, but it is not preferred because the text is harder to read and understand compared to the string above.
 
-```
+```swift
+✅ 
 let size = "\u{00DC}bergr\u{00F6}\u{00DF}e\n"
 ```
 
 The example below is forbidden because it mixes code points outside the 7-bit ASCII range in both literal form and in escaped form.
 
-```
+```swift
+⛔ 
 let size = "Übergr\u{00F6}\u{00DF}e\n"
 ```
 
