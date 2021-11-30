@@ -1,3 +1,5 @@
+This document outlines the guidelines that Mozilla follows for Swift based development. It is a living document, and will change over time. One thing to point out before diving into the particulars: it should be understood that you should never make your code less readable simply out of fear that some programs might not handle the code correctly. If that should happen, the underlying assumption should be that those programs are faulty and must be updated.
+
 # Source File Basics
 
 ## File Names
@@ -45,3 +47,32 @@ Should not do:
 let diaeresis = "̈"
 let skinToneType6 = "🏿"
 ```
+
+## String Literals
+
+Unicode escape sequences (\u{????}) and literal code points (for example, Ü) outside the 7-bit ASCII range are never mixed in the same string.
+
+More specifically, string literals are either:
+
+    composed of a combination of Unicode code points written literally and/or single character escape sequences (such as \t, but not \u{????}), or
+    composed of 7-bit ASCII with any number of Unicode escape sequences and/or other escape sequences.
+
+The following example is correct because \n is allowed to be present among other Unicode code points.
+
+let size = "Übergröße\n"
+
+The following example is allowed because it follows the rules above, but it is not preferred because the text is harder to read and understand compared to the string above.
+
+let size = "\u{00DC}bergr\u{00F6}\u{00DF}e\n"
+
+The example below is forbidden because it mixes code points outside the 7-bit ASCII range in both literal form and in escaped form.
+
+let size = "Übergr\u{00F6}\u{00DF}e\n"
+
+
+# Acknowledgements
+
+Inspiration for v1.0 of this document has come from various Swift style guides, including:
+- [Ray Wenderlich Swift Style Guide](https://github.com/raywenderlich/swift-style-guide)
+- [Google Swift Style Guide](https://google.github.io/swift/)
+- [Air BnB Swift Style Guide](https://github.com/airbnb/swift)
