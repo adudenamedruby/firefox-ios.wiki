@@ -25,6 +25,7 @@ Control characters, combining characters, and variation selectors that *do affec
 The strings below are well-formed because the umlauts and variation selectors associate with neighboring characters in the string. The second example is in fact composed of five Unicode scalars, but they are unescaped because the specific combination is rendered as a single character.
 
 ```
+Should do:
 let size = "Übergröße"
 let shrug = "🤷🏿‍️"
 ```
@@ -32,12 +33,15 @@ let shrug = "🤷🏿‍️"
 In the example below, the umlaut and variation selector are in strings by themselves, so they are escaped.
 
 ```
+Should do:
 let diaeresis = "\u{0308}"
 let skinToneType6 = "\u{1F3FF}"
 ```
 
 If the umlaut were included in the string literally, it would combine with the preceding quotation mark, impairing readability. Likewise, while most systems may render a standalone skin tone modifier as a block graphic, the example below is still forbidden because it is a modifier that is not modifying a character in the same string.
+
 ```
+Should not do:
 let diaeresis = "̈"
 let skinToneType6 = "🏿"
 ```
