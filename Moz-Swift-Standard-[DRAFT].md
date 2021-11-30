@@ -22,15 +22,13 @@ This document outlines the guidelines that Mozilla follows for Swift based devel
 
 ### Special Escape Sequences
 
-For any character that has a special escape sequence (\t, \n, \r, \", \', \\, and \0), that sequence should be used rather than its equivalent Unicode (e.g., \u{000a}) escape sequence.
+* For any character that has a special escape sequence (\t, \n, \r, \", \', \\, and \0), that sequence should be used rather than its equivalent Unicode (e.g., \u{000a}) escape sequence.
 
 ### Invisible Characters and Modifiers
 
-Invisible characters (ie. the zero width space, other control characters that *do not affect* the graphical representation of a string) should always be written as Unicode escape sequences for clarity.
-
-Control characters, combining characters, and variation selectors that *do affect* the graphical representation of a string are not escaped when they are attached to a character or characters that they modify. If such a Unicode scalar is present in isolation or is otherwise not modifying another character in the same string, it is written as a Unicode escape sequence.
-
-The strings below are well-formed because the umlauts and variation selectors associate with neighboring characters in the string. The second example is in fact composed of five Unicode scalars, but they are unescaped because the specific combination is rendered as a single character.
+* Invisible characters (ie. the zero width space, other control characters that **do not affect** the graphical representation of a string) should always be written as Unicode escape sequences for clarity.
+* Control characters, combining characters, and variation selectors that **do affect** the graphical representation of a string are not escaped when they are attached to a character or characters that they modify. If such a Unicode scalar is present in isolation or is otherwise not modifying another character in the same string, it is written as a Unicode escape sequence.
+* The strings below are well-formed because the umlauts and variation selectors associate with neighboring characters in the string. The second example is in fact composed of five Unicode scalars, but they are unescaped because the specific combination is rendered as a single character.
 
 ```swift
 ✅ let size = "Übergröße"
