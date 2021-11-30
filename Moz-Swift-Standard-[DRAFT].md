@@ -1,8 +1,13 @@
-|```swift
-✅| 
-|let size = "Übergröße"
-|let shrug = "🤷🏿‍️"
-|```
+```swift 
+let size = "Übergröße"
+let shrug = "🤷🏿‍️"
+```
+
+| ✅   | ```swift 
+let size = "Übergröße"
+let shrug = "🤷🏿‍️"
+``` |
+| ------------- | ------------- |
 
 This document outlines the guidelines that Mozilla follows for Swift based development. It is a living document, and will change over time. One thing to point out before diving into the particulars: it should be understood that you should never make your code less readable simply out of fear that some programs might not handle the code correctly. If that should happen, the underlying assumption should be that those programs are faulty and must be updated.
 
