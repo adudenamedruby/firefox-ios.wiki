@@ -1,6 +1,6 @@
 # Overview 
 
-## Introduction
+### Introduction
 
 This document outlines the guidelines that Mozilla follows for Swift based development. It is a living document, and, as such, is expected to change over time.
 
@@ -8,7 +8,7 @@ One thing to point out before diving into the particulars: it should be understo
 
 **It is our understanding that in software development, code is read more that it is written, and therefore, a style-guide's mission is to ensure and increase the readability and the clarity of written code.**
 
-## Goals
+### Goals
 
 As such, following this guide should:
 * Make code easier to read
@@ -44,12 +44,11 @@ The option to trim trailing whitespace in Xcode should be enabled.
 
 ### File Names
 
-* The name of a source file should reflect the primary entity found in that file, regardless of what type of entity it is. So a file containing a single type `MyType` is named `MyType.swift`
-
-* A file containing a type MyType along with some top-level helper functions/types should also be named `MyType.swift` because the top-level helpers are not the primary entity.
-* A file that adds a single extension to a type `MyType` that adds protocol conformance (to, say) `MyProtocol` is named `MyType+MyProtocol.swift`.
-* A file that adds multiple extensions to a type `MyType` that add conformances, nested types, or other functionality to a type can be named more generally, as long as it is prefixed with `MyType+` (for example, (`MyType+Additions.swift`)
-* A file containing related declarations that are not otherwise scoped under a common type or namespace (such as a collection of global mathematical functions) can be named descriptively; for example, Math.swift.
+* The name of a source file should reflect the primary entity found within that file, regardless of what type of entity it is. So a file containing a single type `MyType` is named `MyType.swift`
+* A file containing a type `MyType` along with some top-level helper functions/types should also be named `MyType.swift` because the top-level helpers are not the primary entity.
+* A file that adds a single extension to a type `MyType` through protocol conformance - to, say `MyProtocol` - should be named `MyType+MyProtocol.swift`.
+* A file that adds multiple extensions to a type `MyType` that add conformances, nested types, or other functionality can be named more generally, as long as it is prefixed with `MyType+` (for example, `MyType+Additions.swift`)
+* A file containing related declarations that are not otherwise scoped under a common type or namespace (such as a collection of global mathematical functions) can be named descriptively; for example, `Math.swift`.
 
 ### File Encoding
 
@@ -62,7 +61,7 @@ The option to trim trailing whitespace in Xcode should be enabled.
 ### Invisible Characters and Modifiers
 
 * Invisible characters (ie. the zero width space, other control characters that **do not affect** the graphical representation of a string) should always be written as Unicode escape sequences for clarity.
-* Control characters, combining characters, and variation selectors that **do affect** the graphical representation of a string are not escaped when they are attached to a character or characters that they modify. If such a Unicode scalar is present in isolation or is otherwise not modifying another character in the same string, it is written as a Unicode escape sequence.
+* Control characters, combining characters and variation selectors that **do affect** the graphical representation of a string are not escaped when they are attached to a character or characters that they modify. If such a Unicode scalar is present in isolation or is otherwise not modifying another character in the same string, it is written as a Unicode escape sequence.
 
 ```swift
 ✅  // This string is well-formed because the umlauts and variation selectors associate 
@@ -101,8 +100,8 @@ The option to trim trailing whitespace in Xcode should be enabled.
 ✅  // other Unicode code points.
 ✅  let size = "Übergröße\n"
 ✅  
-✅  //The following example is allowed because it follows the rules above, 
-✅  // but it is not preferred because the text is harder to read and understand 
+✅  // The following example is allowed because it follows the rules above, 
+✅  // but **it is not preferred** because the text is harder to read and understand 
 ✅  // compared to the string above.
 ✅  let size = "\u{00DC}bergr\u{00F6}\u{00DF}e\n"
 ```
