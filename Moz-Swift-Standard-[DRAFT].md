@@ -30,27 +30,28 @@ This document outlines the guidelines that Mozilla follows for Swift based devel
 * Control characters, combining characters, and variation selectors that **do affect** the graphical representation of a string are not escaped when they are attached to a character or characters that they modify. If such a Unicode scalar is present in isolation or is otherwise not modifying another character in the same string, it is written as a Unicode escape sequence.
 
 ```swift
-// This string is well-formed because the umlauts and variation selectors associate 
-// with neighboring characters in the string.
-✅ let size = "Übergröße"
-
-// This example is in fact composed of five Unicode scalars, but they are unescaped
-// because the specific combination is rendered as a single character.
-✅ let shrug = "🤷🏿‍️"
-
-// Here, the umlaut and variation selector are in strings by themselves, so they
-// are escaped.
-✅ let diaeresis = "\u{0308}"
-✅ let skinToneType6 = "\u{1F3FF}"
-
-// If the umlaut were included in the string literally, it would combine with the
-// preceding quotation mark, impairing readability.
-⛔ let diaeresis = "̈"
-
-// While most systems may render a standalone skin tone modifier as a block graphic,
-// the example below is still forbidden because it is a modifier that is not 
-// modifying a character in the same string.
-⛔ let skinToneType6 = "🏿"
+✅  // This string is well-formed because the umlauts and variation selectors associate 
+✅  // with neighboring characters in the string.
+✅  let size = "Übergröße"
+✅  
+✅  // This example is in fact composed of five Unicode scalars, but they are unescaped
+✅  // because the specific combination is rendered as a single character.
+✅  let shrug = "🤷🏿‍️"
+✅  
+✅  // Here, the umlaut and variation selector are in strings by themselves, so they
+✅  // are escaped.
+✅  let diaeresis = "\u{0308}"
+✅  let skinToneType6 = "\u{1F3FF}"
+```
+```swift
+⛔  // If the umlaut were included in the string literally, it would combine with the
+⛔  // preceding quotation mark, impairing readability.
+⛔  let diaeresis = "̈"
+⛔  
+⛔  // While most systems may render a standalone skin tone modifier as a block graphic,
+⛔  // the example below is still forbidden because it is a modifier that is not 
+⛔  // modifying a character in the same string.
+⛔  let skinToneType6 = "🏿"
 ```
 
 ### String Literals
@@ -61,17 +62,19 @@ This document outlines the guidelines that Mozilla follows for Swift based devel
   * composed of 7-bit ASCII with any number of Unicode escape sequences and/or other escape sequences.
 
 ```swift
-// This example is correct because `\n` is allowed to be present among 
-// other Unicode code points.
-✅ let size = "Übergröße\n"
-
-//The following example is allowed because it follows the rules above, 
-// but it is not preferred because the text is harder to read and understand 
-// compared to the string above.
-✅ let size = "\u{00DC}bergr\u{00F6}\u{00DF}e\n"
-
-//This example is forbidden because it mixes code points outside the 7-bit ASCII range in both literal form and in escaped form.
-⛔ let size = "Übergr\u{00F6}\u{00DF}e\n"
+✅  // This example is correct because `\n` is allowed to be present among 
+✅  // other Unicode code points.
+✅  let size = "Übergröße\n"
+✅  
+✅  //The following example is allowed because it follows the rules above, 
+✅  // but it is not preferred because the text is harder to read and understand 
+✅  // compared to the string above.
+✅  let size = "\u{00DC}bergr\u{00F6}\u{00DF}e\n"
+```
+```swift
+⛔  // This example is forbidden because it mixes code points outside the 7-bit 
+⛔  // ASCII range in both literal form and in escaped form.
+⛔  let size = "Übergr\u{00F6}\u{00DF}e\n"
 ```
 
 ## Source File Structure
@@ -99,14 +102,14 @@ This document outlines the guidelines that Mozilla follows for Swift based devel
   3. Modules imported with @testable (only present in test sources)
 
 ```swift
-import CoreLocation
-import MyThirdPartyModule
-import SpriteKit
-import UIKit
-
-import func Darwin.C.isatty
-
-@testable import MyModuleUnderTest
+✅  import CoreLocation
+✅  import MyThirdPartyModule
+✅  import SpriteKit
+✅  import UIKit
+✅  
+✅  import func Darwin.C.isatty
+✅  
+✅  @testable import MyModuleUnderTest
 ```
 
 ### Type, Variable, and Function Declarations
@@ -118,24 +121,24 @@ import func Darwin.C.isatty
 * When deciding on the logical order of members, it is helpful for readers and future writers to use `// MARK:` comments to provide descriptions for that grouping. These comments are also interpreted by Xcode and provide bookmarks in the source window’s navigation bar. (Likewise, `// MARK: - `, written with a hyphen before the description, causes Xcode to insert a divider before the menu item.)
 
 ```swift
-class MovieRatingViewController: UIViewController {
-
-  // MARK: - View controller lifecycle methods
-
-  override func viewDidLoad() {
-    // ...
-  }
-
-  override func viewWillAppear(_ animated: Bool) {
-    // ...
-  }
-
-  // MARK: - Movie rating manipulation methods
-
-  @objc private func ratingStarWasTapped(_ sender: UIButton?) {
-    // ...
-  }
-}
+✅  class MovieRatingViewController: UIViewController {
+✅  
+✅    // MARK: - View controller lifecycle methods
+✅  
+✅    override func viewDidLoad() {
+✅      // ...
+✅    }
+✅  
+✅    override func viewWillAppear(_ animated: Bool) {
+✅      // ...
+✅    }
+✅  
+✅    // MARK: - Movie rating manipulation methods
+✅  
+✅    @objc private func ratingStarWasTapped(_ sender: UIButton?) {
+✅      // ...
+✅    }
+✅  }
 ```
 * A suggested ordering would look like:
   1. UI Elements
@@ -180,12 +183,16 @@ Exceptions:
 
 * Semicolons (;) are not used, either to terminate or separate statements. In other words, the only location where a semicolon may appear is inside a string literal or a comment.
 ```swift
-    func printSum(_ a: Int, _ b: Int) {
-✅      let sum = a + b
-⛔      let sum = a + b;
-✅      print(sum)
-⛔      print(sum);
-    }
+✅  func printSum(_ a: Int, _ b: Int) {
+✅    let sum = a + b
+✅    print(sum)
+✅  }
+```
+```swift
+⛔  func printSum(_ a: Int, _ b: Int) {
+⛔    let sum = a + b;
+⛔    print(sum);
+⛔  }
 ```
 
 ### One Statement Per Line
@@ -193,26 +200,26 @@ Exceptions:
 * There is at most one statement per line, and each statement is followed by a line break, except when the line ends with a block that also contains zero or one statements.
 
 ```swift
-guard let value = value else { return 0 }
-
-defer { file.close() }
-
-switch someEnum {
-case .first: return 5
-case .second: return 10
-case .third: return 20
-}
-
-let squares = numbers.map { $0 * $0 }
-
-var someProperty: Int {
-  get { return otherObject.property }
-  set { otherObject.property = newValue }
-}
-
-var someProperty: Int { return otherObject.somethingElse() }
-
-required init?(coder aDecoder: NSCoder) { fatalError("no coder") }
+✅  guard let value = value else { return 0 }
+✅  
+✅  defer { file.close() }
+✅  
+✅  switch someEnum {
+✅  case .first: return 5
+✅  case .second: return 10
+✅  case .third: return 20
+✅  }
+✅  
+✅  let squares = numbers.map { $0 * $0 }
+✅  
+✅  var someProperty: Int {
+✅    get { return otherObject.property }
+✅    set { otherObject.property = newValue }
+✅  }
+✅  
+✅  var someProperty: Int { return otherObject.somethingElse() }
+✅  
+✅  required init?(coder aDecoder: NSCoder) { fatalError("no coder") }
 ```
 
 * Wrapping the body of a single-statement block onto its own line is always allowed. Exercise best judgment when deciding whether to place a conditional statement and its body on the same line. For example, single line conditionals work well for early-return and basic cleanup tasks, but less so when the body contains a function call with significant logic. *When in doubt, write it as a multi-line statement.*
@@ -253,19 +260,18 @@ Using these concepts, the cardinal rules of Mozilla Swift style for line-wrappin
 5. When an open curly brace ({) follows a line-wrapped declaration or expression, it is on the same line as the final continuation line unless that line is indented at +2 from the original line. In that case, the brace is placed on its own line, to avoid the continuation lines from blending visually with the body of the subsequent block.
 
 ```swift
-✅
-    public func index<Elements: Collection, Element>(
-      of element: Element,
-      in collection: Elements
-    ) -> Elements.Index?
-    where
-      Elements.Element == Element,
-      Element: Equatable
-    {  // GOOD.
-      for current in elements {
-        // ...
-      }
-    }
+✅    public func index<Elements: Collection, Element>(
+✅      of element: Element,
+✅      in collection: Elements
+✅    ) -> Elements.Index?
+✅    where
+✅      Elements.Element == Element,
+✅      Element: Equatable
+✅    {  // GOOD.
+✅      for current in elements {
+✅        // ...
+✅      }
+✅    }
 ```
 ```swift
 ⛔    public func index<Elements: Collection, Element>(
@@ -291,12 +297,11 @@ Concrete examples of this are shown in the relevant subsections below.
 This line-wrapping style ensures that the different parts of a declaration are *quickly and easily identifiable to the reader* by using indentation and line breaks, while also preserving the same indentation level for those parts throughout the file. Specifically, it prevents the zig-zag effect that would be present if the arguments are indented based on opening parentheses, as is common in other languages:
 
 ```swift
-⛔
-public func index<Elements: Collection, Element>(of element: Element,  // AVOID.
-                                                 in collection: Elements) -> Elements.Index?
-    where Elements.Element == Element, Element: Equatable {
-  doSomething()
-}
+⛔  public func index<Elements: Collection, Element>(of element: Element,  // AVOID.
+⛔                                                   in collection: Elements) -> Elements.Index?
+⛔      where Elements.Element == Element, Element: Equatable {
+⛔    doSomething()
+⛔  }
 ```
 
 #### Function Declarations
@@ -312,42 +317,39 @@ public func index<Elements: Collection, Element>(of element: Element,  // AVOID.
 Applying the rules above from left to right gives us the following line-wrapping:
 
 ```swift
-✅
-public func index<Elements: Collection, Element>(
-  of element: Element,
-  in collection: Elements
-) -> Elements.Index? where Elements.Element == Element, Element: Equatable {
-  for current in elements {
-    // ...
-  }
-}
+✅  public func index<Elements: Collection, Element>(
+✅    of element: Element,
+✅    in collection: Elements
+✅  ) -> Elements.Index? where Elements.Element == Element, Element: Equatable {
+✅    for current in elements {
+✅      // ...
+✅    }
+✅  }
 ```
 
 Function declarations in protocols that are terminated with a closing parenthesis ()) may place the parenthesis on the same line as the final argument or on its own line.
 
 ```swift
-✅
-public protocol ContrivedExampleDelegate {
-  func contrivedExample(
-    _ contrivedExample: ContrivedExample,
-    willDoSomethingTo someValue: SomeValue)
-}
+✅  public protocol ContrivedExampleDelegate {
+✅    func contrivedExample(
+✅      _ contrivedExample: ContrivedExample,
+✅      willDoSomethingTo someValue: SomeValue)
+✅  }
 ```
 
 If types are complex and/or deeply nested, individual elements in the arguments/constraints lists and/or the return type may also need to be wrapped. In these rare cases, the same line-wrapping rules apply to those parts as apply to the declaration itself.
 
 ```swift
-✅
-public func performanceTrackingIndex<Elements: Collection, Element>(
-  of element: Element,
-  in collection: Elements
-) -> (
-  Element.Index?,
-  PerformanceTrackingIndexStatistics.Timings,
-  PerformanceTrackingIndexStatistics.SpaceUsed
-) {
-  // ...
-}
+✅  public func performanceTrackingIndex<Elements: Collection, Element>(
+✅    of element: Element,
+✅    in collection: Elements
+✅  ) -> (
+✅    Element.Index?,
+✅    PerformanceTrackingIndexStatistics.Timings,
+✅    PerformanceTrackingIndexStatistics.SpaceUsed
+✅  ) {
+✅    // ...
+✅  }
 ```
 
 However, typealiases or some other means are often a better way to simplify complex declarations whenever possible.
@@ -365,46 +367,45 @@ The examples below apply equally to class, struct, enum, extension, and protocol
 `modifiers class Name<` `generic arguments` `>:` `superclass and protocols` `where` `generic constraints` {
 
 ```swift
-✅
-class MyClass:
-  MySuperclass,
-  MyProtocol,
-  SomeoneElsesProtocol,
-  SomeFrameworkProtocol
-{
-  // ...
-}
-
-class MyContainer<Element>:
-  MyContainerSuperclass,
-  MyContainerProtocol,
-  SomeoneElsesContainerProtocol,
-  SomeFrameworkContainerProtocol
-{
-  // ...
-}
-
-class MyContainer<BaseCollection>:
-  MyContainerSuperclass,
-  MyContainerProtocol,
-  SomeoneElsesContainerProtocol,
-  SomeFrameworkContainerProtocol
-where BaseCollection: Collection {
-  // ...
-}
-
-class MyContainer<BaseCollection>:
-  MyContainerSuperclass,
-  MyContainerProtocol,
-  SomeoneElsesContainerProtocol,
-  SomeFrameworkContainerProtocol
-where
-  BaseCollection: Collection,
-  BaseCollection.Element: Equatable,
-  BaseCollection.Element: SomeOtherProtocolOnlyUsedToForceLineWrapping
-{
-  // ...
-}
+✅  class MyClass:
+✅    MySuperclass,
+✅    MyProtocol,
+✅    SomeoneElsesProtocol,
+✅    SomeFrameworkProtocol
+✅  {
+✅    // ...
+✅  }
+✅  
+✅  class MyContainer<Element>:
+✅    MyContainerSuperclass,
+✅    MyContainerProtocol,
+✅    SomeoneElsesContainerProtocol,
+✅    SomeFrameworkContainerProtocol
+✅  {
+✅    // ...
+✅  }
+✅  
+✅  class MyContainer<BaseCollection>:
+✅    MyContainerSuperclass,
+✅    MyContainerProtocol,
+✅    SomeoneElsesContainerProtocol,
+✅    SomeFrameworkContainerProtocol
+✅  where BaseCollection: Collection {
+✅    // ...
+✅  }
+✅  
+✅  class MyContainer<BaseCollection>:
+✅    MyContainerSuperclass,
+✅    MyContainerProtocol,
+✅    SomeoneElsesContainerProtocol,
+✅    SomeFrameworkContainerProtocol
+✅  where
+✅    BaseCollection: Collection,
+✅    BaseCollection.Element: Equatable,
+✅    BaseCollection.Element: SomeOtherProtocolOnlyUsedToForceLineWrapping
+✅  {
+✅    // ...
+✅  }
 ```
 
 #### Function Calls
@@ -414,26 +415,24 @@ When a function call is line-wrapped, each argument is written on its own line, 
 As with function declarations, if the function call terminates its enclosing statement and ends with a closing parenthesis ()) (that is, it has no trailing closure), then the parenthesis may be placed either on the same line as the final argument or on its own line.
 
 ```swift
-✅
-let index = index(
-  of: veryLongElementVariableName,
-  in: aCollectionOfElementsThatAlsoHappensToHaveALongName)
-
-let index = index(
-  of: veryLongElementVariableName,
-  in: aCollectionOfElementsThatAlsoHappensToHaveALongName
-)
+✅  let index = index(
+✅    of: veryLongElementVariableName,
+✅    in: aCollectionOfElementsThatAlsoHappensToHaveALongName)
+✅  
+✅  let index = index(
+✅    of: veryLongElementVariableName,
+✅    in: aCollectionOfElementsThatAlsoHappensToHaveALongName
+✅  )
 ```
 
 If the function call ends with a trailing closure and the closure’s signature must be wrapped, then place it on its own line and wrap the argument list in parentheses to distinguish it from the body of the closure below it.
 
 ```swift
-✅
-someAsynchronousAction.execute(withDelay: howManySeconds, context: actionContext) {
-  (context, completion) in
-  doSomething(withContext: context)
-  completion()
-}
+✅  someAsynchronousAction.execute(withDelay: howManySeconds, context: actionContext) {
+✅    (context, completion) in
+✅    doSomething(withContext: context)
+✅    completion()
+✅  }
 ```
 
 #### Control Flow Statements
@@ -444,53 +443,52 @@ The open brace ({) preceding the body of the control flow statement can either b
 
 
 ```swift
-✅
-if aBooleanValueReturnedByAVeryLongOptionalThing()
-    && aDifferentBooleanValueReturnedByAVeryLongOptionalThing() &&
-   yetAnotherBooleanValueThatContributesToTheWrapping() {
-  doSomething()
-}
-
-if aBooleanValueReturnedByAVeryLongOptionalThing() &&
-   aDifferentBooleanValueReturnedByAVeryLongOptionalThing() &&
-   yetAnotherBooleanValueThatContributesToTheWrapping()
-{
-  doSomething()
-}
-
-if let value = aValueReturnedByAVeryLongOptionalThing(),
-   let value2 = aDifferentValueReturnedByAVeryLongOptionalThing() {
-  doSomething()
-}
-
-if let value = aValueReturnedByAVeryLongOptionalThing(),
-   let value2 = aDifferentValueReturnedByAVeryLongOptionalThingThatForcesTheBraceToBeWrapped()
-{
-  doSomething()
-}
-
-for element in collection
-    where element.happensToHaveAVeryLongPropertyNameThatYouNeedToCheck {
-  doSomething()
-}
-
-// For guard statements, the `else {` must be kept together, either on the same line 
-// or on the next line. If the else is a single line of code, it is preferable to 
-// keep it in one line. If the else block contains multiple lines of code, these
-// should be broken up.
-guard let value = aValueReturnedByAVeryLongOptionalThing() else { return }
-
-guard let value = aValueReturnedByAVeryLongOptionalThing(),
-      let value2 = aDifferentValueReturnedByAVeryLongOptionalThing()
-else { doSomething() }
-
-guard let value = aValueReturnedByAVeryLongOptionalThing(),
-      aBooleanValueReturnedByAnotherThing(using: value)
-else {
-    doSomething()
-    doSomethingElse()
-    return
-}
+✅  if aBooleanValueReturnedByAVeryLongOptionalThing()
+✅      && aDifferentBooleanValueReturnedByAVeryLongOptionalThing() &&
+✅     yetAnotherBooleanValueThatContributesToTheWrapping() {
+✅    doSomething()
+✅  }
+✅  
+✅  if aBooleanValueReturnedByAVeryLongOptionalThing() &&
+✅     aDifferentBooleanValueReturnedByAVeryLongOptionalThing() &&
+✅     yetAnotherBooleanValueThatContributesToTheWrapping()
+✅  {
+✅    doSomething()
+✅  }
+✅  
+✅  if let value = aValueReturnedByAVeryLongOptionalThing(),
+✅     let value2 = aDifferentValueReturnedByAVeryLongOptionalThing() {
+✅    doSomething()
+✅  }
+✅  
+✅  if let value = aValueReturnedByAVeryLongOptionalThing(),
+✅     let value2 = aDifferentValueReturnedByAVeryLongOptionalThingThatForcesTheBraceToBeWrapped()
+✅  {
+✅    doSomething()
+✅  }
+✅  
+✅  for element in collection
+✅      where element.happensToHaveAVeryLongPropertyNameThatYouNeedToCheck {
+✅    doSomething()
+✅  }
+✅  
+✅  // For guard statements, the `else {` must be kept together, either on the same line 
+✅  // or on the next line. If the else is a single line of code, it is preferable to 
+✅  // keep it in one line. If the else block contains multiple lines of code, these
+✅  // should be broken up.
+✅  guard let value = aValueReturnedByAVeryLongOptionalThing() else { return }
+✅  
+✅  guard let value = aValueReturnedByAVeryLongOptionalThing(),
+✅        let value2 = aDifferentValueReturnedByAVeryLongOptionalThing()
+✅  else { doSomething() }
+✅  
+✅  guard let value = aValueReturnedByAVeryLongOptionalThing(),
+✅        aBooleanValueReturnedByAnotherThing(using: value)
+✅  else {
+✅      doSomething()
+✅      doSomethingElse()
+✅      return
+✅  }
 ```
 
 #### Other Expressions
@@ -1055,9 +1053,9 @@ Naming conventions (such as prefixing a leading underscore) are only used in rar
 In general, identifiers contain only 7-bit ASCII characters. Unicode identifiers are allowed if they have a clear and legitimate meaning in the problem domain of the code base (for example, Greek letters that represent mathematical concepts) and are well understood by the team who owns the code.
 
 ```swift
-let smile = "😊"
-let deltaX = newX - previousX
-let Δx = newX - previousX
+✅  let smile = "😊"
+✅  let deltaX = newX - previousX
+✅  let Δx = newX - previousX
 ```
 ```swift
 ⛔  let 😊 = "😊"
@@ -1068,16 +1066,16 @@ let Δx = newX - previousX
 For clarity, initializer arguments that correspond directly to a stored property have the same name as the property. Explicit self. is used during assignment to disambiguate them.
 
 ```swift
-public struct Person {
-  public let name: String
-  public let phoneNumber: String
-
-  // GOOD.
-  public init(name: String, phoneNumber: String) {
-    self.name = name
-    self.phoneNumber = phoneNumber
-  }
-}
+✅  public struct Person {
+✅    public let name: String
+✅    public let phoneNumber: String
+✅  
+✅    // GOOD.
+✅    public init(name: String, phoneNumber: String) {
+✅      self.name = name
+✅      self.phoneNumber = phoneNumber
+✅    }
+✅  }
 ```
 ```swift
 ⛔  public struct Person {
@@ -1097,17 +1095,17 @@ public struct Person {
 Static and class properties that return instances of the declaring type are not suffixed with the name of the type.
 
 ```swift
-public class UIColor {
-  public class var red: UIColor {                // GOOD.
-    // ...
-  }
-}
-
-public class URLSession {
-  public class var shared: URLSession {          // GOOD.
-    // ...
-  }
-}
+✅  public class UIColor {
+✅    public class var red: UIColor {                // GOOD.
+✅      // ...
+✅    }
+✅  }
+✅  
+✅  public class URLSession {
+✅    public class var shared: URLSession {          // GOOD.
+✅      // ...
+✅    }
+✅  }
 ```
 ```swift
 ⛔  public class UIColor {
@@ -1130,7 +1128,7 @@ When a static or class property evaluates to a singleton instance of the declari
 Like other variables, global constants are lowerCamelCase. Hungarian notation, such as a leading g or k, is not used.
 
 ```swift
-let secondsPerMinute = 60
+✅  let secondsPerMinute = 60
 ```
 ```swift
 ⛔  let SecondsPerMinute = 60
@@ -1156,41 +1154,44 @@ For methods that take the delegate’s source object as their only argument:
 ```
 
 * If the method returns Bool (such as those that make an assertion about the delegate’s source object itself), then the method’s name is the delegate’s source type followed by an indicative or conditional verb phrase describing the assertion. The argument is unlabeled.
-
-    func scrollViewShouldScrollToTop(_ scrollView: UIScrollView) -> Bool
+```swift
+✅    func scrollViewShouldScrollToTop(_ scrollView: UIScrollView) -> Bool
+```
 
 * If the method returns some other value (such as those querying for information about a property of the delegate’s source object), then the method’s base name is a noun phrase describing the property being queried. The argument is labeled with a preposition or phrase with a trailing preposition that appropriately combines the noun phrase and the delegate’s source object.
 
-    func numberOfSections(in scrollView: UIScrollView) -> Int
+```swift
+✅    func numberOfSections(in scrollView: UIScrollView) -> Int
+```
 
 For methods that take additional arguments after the delegate’s source object, the method’s base name is the delegate’s source type by itself and the first argument is unlabeled. Then:
 
 * If the method returns Void, the second argument is labeled with an indicative verb phrase describing the event that has the argument as its direct object or prepositional object, and any other arguments (if present) provide further context.
 
 ```swift
-    func tableView(
-      _ tableView: UITableView,
-      willDisplayCell cell: UITableViewCell,
-      forRowAt indexPath: IndexPath)
+✅    func tableView(
+✅      _ tableView: UITableView,
+✅      willDisplayCell cell: UITableViewCell,
+✅      forRowAt indexPath: IndexPath)
 ```
 
 * If the method returns Bool, the second argument is labeled with an indicative or conditional verb phrase that describes the return value in terms of the argument, and any other arguments (if present) provide further context.
 
 ```swift
-    func tableView(
-      _ tableView: UITableView,
-      shouldSpringLoadRowAt indexPath: IndexPath,
-      with context: UISpringLoadedInteractionContext
-    ) -> Bool
+✅    func tableView(
+✅      _ tableView: UITableView,
+✅      shouldSpringLoadRowAt indexPath: IndexPath,
+✅      with context: UISpringLoadedInteractionContext
+✅    ) -> Bool
 ```
 
 * If the method returns some other value, the second argument is labeled with a noun phrase and trailing preposition that describes the return value in terms of the argument, and any other arguments (if present) provide further context.
 
 ```swift
-    func tableView(
-      _ tableView: UITableView,
-      heightForRowAt indexPath: IndexPath
-    ) -> CGFloat
+✅    func tableView(
+✅      _ tableView: UITableView,
+✅      heightForRowAt indexPath: IndexPath
+✅    ) -> CGFloat
 ```
 
 Apple’s documentation on delegates and data sources also contains some good general guidance about such names.
@@ -1212,14 +1213,14 @@ For structs, Swift synthesizes a non-public memberwise init that takes arguments
 The initializers declared by the special ExpressibleBy*Literal compiler protocols are never called directly.
 
 ```swift
-struct Kilometers: ExpressibleByIntegerLiteral {
-  init(integerLiteral value: Int) {
-    // ...
-  }
-}
-
-let k1: Kilometers = 10                          // GOOD.
-let k2 = 10 as Kilometers                        // ALSO GOOD.
+✅  struct Kilometers: ExpressibleByIntegerLiteral {
+✅    init(integerLiteral value: Int) {
+✅      // ...
+✅    }
+✅  }
+✅  
+✅  let k1: Kilometers = 10                          // GOOD.
+✅  let k2 = 10 as Kilometers                        // ALSO GOOD.
 ```
 ```swift
 ⛔  struct Kilometers: ExpressibleByIntegerLiteral {
@@ -1234,12 +1235,12 @@ let k2 = 10 as Kilometers                        // ALSO GOOD.
 Explicitly calling `.init(...)` is allowed only when the receiver of the call is a metatype variable. In direct calls to the initializer using the literal type name, .init is omitted. (Referring to the initializer directly by using MyType.init syntax to convert it to a closure is permitted.)
 
 ```swift
-let x = MyType(arguments)
-
-let type = lookupType(context)
-let x = type.init(arguments)
-
-let x = makeValue(factory: MyType.init)
+✅  let x = MyType(arguments)
+✅  
+✅  let type = lookupType(context)
+✅  let x = type.init(arguments)
+✅  
+✅  let x = makeValue(factory: MyType.init)
 ```
 ```swift
 ⛔  let x = MyType.init(arguments)
@@ -1250,9 +1251,9 @@ let x = makeValue(factory: MyType.init)
 The get block for a read-only computed property is omitted and its body is directly nested inside the property declaration.
 
 ```swift
-var totalCost: Int {
-  return items.sum { $0.cost }
-}
+✅  var totalCost: Int {
+✅    return items.sum { $0.cost }
+✅  }
 ```
 ```swift
 ⛔  var totalCost: Int {
@@ -1267,12 +1268,12 @@ var totalCost: Int {
 Arrays, dictionaries, and optional types are written in their shorthand form whenever possible; that is, [Element], [Key: Value], and Wrapped?. The long forms Array<Element>, Dictionary<Key, Value>, and Optional<Wrapped> are only written when required by the compiler; for example, the Swift parser requires Array<Element>.Index and does not accept [Element].Index.
 
 ```swift
-func enumeratedDictionary<Element>(
-  from values: [Element],
-  start: Array<Element>.Index? = nil
-) -> [Int: Element] {
-  // ...
-}
+✅  func enumeratedDictionary<Element>(
+✅    from values: [Element],
+✅    start: Array<Element>.Index? = nil
+✅  ) -> [Int: Element] {
+✅    // ...
+✅  }
 ```
 ```swift
 ⛔  func enumeratedDictionary<Element>(
@@ -1288,11 +1289,11 @@ Void is a typealias for the empty tuple (), so from an implementation point of v
 Empty argument lists are always written as (), never as Void. (In fact, the function signature Void -> Result is an error in Swift because function arguments must be surrounded by parentheses, and (Void) has a different meaning: an argument list with a single empty-tuple argument.)
 
 ```swift
-func doSomething() {
-  // ...
-}
-
-let callback: () -> Void
+✅  func doSomething() {
+✅    // ...
+✅  }
+✅  
+✅  let callback: () -> Void
 ```
 
 ```swift
@@ -1314,15 +1315,15 @@ Sentinel values are avoided when designing algorithms (for example, an “index�
 Optional is used to convey a non-error result that is either a value or the absence of a value. For example, when searching a collection for a value, not finding the value is still a valid and expected outcome, not an error.
 
 ```swift
-func index(of thing: Thing, in things: [Thing]) -> Int? {
-  // ...
-}
-
-if let index = index(of: thing, in: lotsOfThings) {
-  // Found it.
-} else {
-  // Didn't find it.
-}
+✅  func index(of thing: Thing, in things: [Thing]) -> Int? {
+✅    // ...
+✅  }
+✅  
+✅  if let index = index(of: thing, in: lotsOfThings) {
+✅    // Found it.
+✅  } else {
+✅    // Didn't find it.
+✅  }
 ```
 ```swift
 ⛔  func index(of thing: Thing, in things: [Thing]) -> Int {
@@ -1342,19 +1343,19 @@ Optional is also used for error scenarios when there is a single, obvious failur
 For example, converting a string to an integer would fail if the string does not represent a valid integer that fits into the type’s bit width:
 
 ```swift
-struct Int17 {
-  init?(_ string: String) {
-    // ...
-  }
-}
+✅  struct Int17 {
+✅    init?(_ string: String) {
+✅      // ...
+✅    }
+✅  }
 ```
 
 Conditional statements that test that an Optional is non-nil but do not access the wrapped value are written as comparisons to nil. The following example is clear about the programmer’s intent:
 
 ```swift
-if value != nil {
-  print("value was not nil")
-}
+✅  if value != nil {
+✅    print("value was not nil")
+✅  }
 ```
 
 This example, while taking advantage of Swift’s pattern matching and binding syntax, obfuscates the intent by appearing to unwrap the value and then immediately throw it away.
@@ -1372,27 +1373,27 @@ Error types are used when there are multiple possible error states.
 Throwing errors instead of merging them with the return type cleanly separates concerns in the API. Valid inputs and valid state produce valid outputs in the result domain and are handled with standard sequential control flow. Invalid inputs and invalid state are treated as errors and are handled using the relevant syntactic constructs (do-catch and try). For example:
 
 ```swift
-struct Document {
-  enum ReadError: Error {
-    case notFound
-    case permissionDenied
-    case malformedHeader
-  }
-
-  init(path: String) throws {
-    // ...
-  }
-}
-
-do {
-  let document = try Document(path: "important.data")
-} catch Document.ReadError.notFound {
-  // ...
-} catch Document.ReadError.permissionDenied {
-  // ...
-} catch {
-  // ...
-}
+✅  struct Document {
+✅    enum ReadError: Error {
+✅      case notFound
+✅      case permissionDenied
+✅      case malformedHeader
+✅    }
+✅  
+✅    init(path: String) throws {
+✅      // ...
+✅    }
+✅  }
+✅  
+✅  do {
+✅    let document = try Document(path: "important.data")
+✅  } catch Document.ReadError.notFound {
+✅    // ...
+✅  } catch Document.ReadError.permissionDenied {
+✅    // ...
+✅  } catch {
+✅    // ...
+✅  }
 ```
 
 Such a design forces the caller to consciously acknowledge the failure case by:
@@ -1406,7 +1407,7 @@ In general, with exceptions noted below, force-try! is forbidden; it is equivale
 > Exception: Force-try! is allowed in unit tests and test-only code. It is also allowed in non-test code when it is unmistakably clear that an error would only be thrown because of programmer error; we specifically define this to mean a single expression that could be evaluated without context in the Swift REPL. For example, consider initializing a regular expression from a a string literal:
 >
 > ```swift
-> let regex = try! NSRegularExpression(pattern: "a*b+c?")
+> ✅  let regex = try! NSRegularExpression(pattern: "a*b+c?")
 > ```
 >
 > The NSRegularExpression initializer throws an error if the regular expression is malformed, but when it is a string literal, the error would only occur if the programmer mistyped it. There is no benefit to writing extra error handling logic here.
@@ -1418,14 +1419,14 @@ In general, with exceptions noted below, force-try! is forbidden; it is equivale
 Force-unwrapping and force-casting are often code smells and are strongly discouraged. Unless it is extremely clear from surrounding code why such an operation is safe, a comment should be present that describes the invariant that ensures that the operation is safe. For example,
 
 ```swift
-let value = getSomeInteger()
-
-// ...intervening code...
-
-// This force-unwrap is safe because `value` is guaranteed to fall within the
-// valid enum cases because it came from some data source that only permits
-// those raw values.
-return SomeEnum(rawValue: value)!
+✅  let value = getSomeInteger()
+✅  
+✅  // ...intervening code...
+✅  
+✅  // This force-unwrap is safe because `value` is guaranteed to fall within the
+✅  // valid enum cases because it came from some data source that only permits
+✅  // those raw values.
+✅  return SomeEnum(rawValue: value)!
 ```
 
 > Exception: Force-unwraps are allowed in unit tests and test-only code without additional documentation. This keeps such code free of unnecessary control flow. In the event that nil is unwrapped or a cast operation is to an incompatible type, the test will fail which is the desired result.
@@ -1437,17 +1438,17 @@ Implicitly unwrapped optionals are inherently unsafe and should be avoided whene
 User-interface objects whose lifetimes are based on the UI lifecycle instead of being strictly based on the lifetime of the owning object are allowed to use implicitly unwrapped optionals. Examples of these include @IBOutlet properties connected to objects in a XIB file or storyboard, properties that are initialized externally like in the prepareForSegue implementation of a calling view controller, and properties that are initialized elsewhere during a class’s life cycle, like views in a view controller’s viewDidLoad method. Making such properties regular optionals can put too much burden on the user to unwrap them because they are guaranteed to be non-nil and remain that way once the objects are ready for use.
 
 ```swift
-class SomeViewController: UIViewController {
-  @IBOutlet var button: UIButton!
-
-  override func viewDidLoad() {
-    populateLabel(for: button)
-  }
-
-  private func populateLabel(for button: UIButton) {
-    // ...
-  }
-}
+✅  class SomeViewController: UIViewController {
+✅    @IBOutlet var button: UIButton!
+✅  
+✅    override func viewDidLoad() {
+✅      populateLabel(for: button)
+✅    }
+✅  
+✅    private func populateLabel(for button: UIButton) {
+✅      // ...
+✅    }
+✅  }
 ```
 
 Implicitly unwrapped optionals can also surface in Swift code when using Objective-C APIs that lack the appropriate nullability attributes. If possible, coordinate with the owners of that code to add those annotations so that the APIs are imported cleanly into Swift. If this is not possible, try to keep the footprint of those implicitly unwrapped optionals as small as possible in your Swift code; that is, do not propagate them through multiple layers of your own abstractions.
@@ -1461,15 +1462,15 @@ Omitting an explicit access level is permitted on declarations. For top-level de
 Specifying an explicit access level at the file level on an extension is forbidden. Each member of the extension has its access level specified if it is different than the default.
 
 ```swift
-extension String {
-  public var isUppercase: Bool {
-    // ...
-  }
-
-  public var isLowercase: Bool {
-    // ...
-  }
-}
+✅  extension String {
+✅    public var isUppercase: Bool {
+✅      // ...
+✅    }
+✅  
+✅    public var isLowercase: Bool {
+✅      // ...
+✅    }
+✅  }
 ```
 
 ```swift
@@ -1489,16 +1490,16 @@ extension String {
 Swift allows enums, structs, and classes to be nested, so nesting is preferred (instead of naming conventions) to express scoped and hierarchical relationships among types when possible. For example, flag enums or error types that are associated with a specific type are nested in that type.
 
 ```swift
-class Parser {
-  enum Error: Swift.Error {
-    case invalidToken(String)
-    case unexpectedEOF
-  }
-
-  func parse(text: String) throws {
-    // ...
-  }
-}
+✅  class Parser {
+✅    enum Error: Swift.Error {
+✅      case invalidToken(String)
+✅      case unexpectedEOF
+✅    }
+✅  
+✅    func parse(text: String) throws {
+✅      // ...
+✅    }
+✅  }
 ```
 ```swift
 ⛔  class Parser {
@@ -1518,11 +1519,11 @@ Swift does not currently allow protocols to be nested in other types or vice ver
 Declaring an enum without cases is the canonical way to define a “namespace” to group a set of related declarations, such as constants or helper functions. This enum automatically has no instances and does not require that extra boilerplate code be written to prevent instantiation.
 
 ```swift
-enum Dimensions {
-  static let tileMargin: CGFloat = 8
-  static let tilePadding: CGFloat = 4
-  static let tileContentSize: CGSize(width: 80, height: 64)
-}
+✅  enum Dimensions {
+✅    static let tileMargin: CGFloat = 8
+✅    static let tilePadding: CGFloat = 4
+✅    static let tileContentSize: CGSize(width: 80, height: 64)
+✅  }
 ```
 ```swift
 ⛔  struct Dimensions {
@@ -1543,20 +1544,20 @@ Furthermore, guard statements improve readability by eliminating extra levels of
 This can be seen in the following examples; in the first, there is a clear progression that checks for invalid states and exits, then executes the main logic in the successful case. In the second example without guard, the main logic is buried at an arbitrary nesting level and the thrown errors are separated from their conditions by a great distance.
 
 ```swift
-func discombobulate(_ values: [Int]) throws -> Int {
-  guard let first = values.first else {
-    throw DiscombobulationError.arrayWasEmpty
-  }
-  guard first >= 0 else {
-    throw DiscombobulationError.negativeEnergy
-  }
-
-  var result = 0
-  for value in values {
-    result += invertedCombobulatoryFactory(of: value)
-  }
-  return result
-}
+✅  func discombobulate(_ values: [Int]) throws -> Int {
+✅    guard let first = values.first else {
+✅      throw DiscombobulationError.arrayWasEmpty
+✅    }
+✅    guard first >= 0 else {
+✅      throw DiscombobulationError.negativeEnergy
+✅    }
+✅  
+✅    var result = 0
+✅    for value in values {
+✅      result += invertedCombobulatoryFactory(of: value)
+✅    }
+✅    return result
+✅  }
 ```
 ```swift
 ⛔  func discombobulate(_ values: [Int]) throws -> Int {
@@ -1583,9 +1584,9 @@ A `guard-continue` statement can also be useful in a loop to avoid increased ind
 When the entirety of a for loop’s body would be a single if block testing a condition of the element, the test is placed in the where clause of the for statement instead.
 
 ```swift
-for item in collection where item.hasProperty {
-  // ...
-}
+✅  for item in collection where item.hasProperty {
+✅    // ...
+✅  }
 ```
 ```swift
 ⛔  for item in collection {
@@ -1600,12 +1601,12 @@ for item in collection where item.hasProperty {
 When multiple cases of a switch would execute the same statements, the case patterns are combined into ranges or comma-delimited lists. Multiple case statements that do nothing but fallthrough to a case below are not allowed.
 
 ```swift
-switch value {
-case 1: print("one")
-case 2...4: print("two to four")
-case 5, 7: print("five or seven")
-default: break
-}
+✅  switch value {
+✅  case 1: print("one")
+✅  case 2...4: print("two to four")
+✅  case 5, 7: print("five or seven")
+✅  default: break
+✅  }
 ```
 ```swift
 ⛔  switch value {
@@ -1623,31 +1624,31 @@ In other words, there is never a case whose body contains only the fallthrough s
 
 ### Pattern Matching
 
-The let and var keywords are placed individually in front of each element in a pattern that is being matched. The shorthand version of let/var that precedes and distributes across the entire pattern is forbidden because it can introduce unexpected behavior if a value being matched in a pattern is itself a variable.
+The `let` and `var` keywords are placed individually in front of each element in a pattern that is being matched. The shorthand version of `let`/`var` that precedes and distributes across the entire pattern is forbidden because it can introduce unexpected behavior if a value being matched in a pattern is itself a variable.
 
 ```swift
-enum DataPoint {
-  case unlabeled(Int)
-  case labeled(String, Int)
-}
-
-let label = "goodbye"
-
-// `label` is treated as a value here because it is not preceded by `let`, so
-// the pattern below matches only data points that have the label "goodbye".
-switch DataPoint.labeled("hello", 100) {
-case .labeled(label, let value):
-  // ...
-}
-
-// Writing `let` before each individual binding clarifies that the intent is to
-// introduce a new binding (shadowing the local variable within the case) rather
-// than to match against the value of the local variable. Thus, this pattern
-// matches data points with any string label.
-switch DataPoint.labeled("hello", 100) {
-case .labeled(let label, let value):
-  // ...
-}
+✅  enum DataPoint {
+✅    case unlabeled(Int)
+✅    case labeled(String, Int)
+✅  }
+✅  
+✅  let label = "goodbye"
+✅  
+✅  // `label` is treated as a value here because it is not preceded by `let`, so
+✅  // the pattern below matches only data points that have the label "goodbye".
+✅  switch DataPoint.labeled("hello", 100) {
+✅  case .labeled(label, let value):
+✅    // ...
+✅  }
+✅  
+✅  // Writing `let` before each individual binding clarifies that the intent is to
+✅  // introduce a new binding (shadowing the local variable within the case) rather
+✅  // than to match against the value of the local variable. Thus, this pattern
+✅  // matches data points with any string label.
+✅  switch DataPoint.labeled("hello", 100) {
+✅  case .labeled(let label, let value):
+✅    // ...
+✅  }
 ```
 
 In the example below, if the author’s intention was to match using the value of the label variable above, that has been lost because let distributes across the entire pattern and thus shadows the variable with a binding that applies to any string value:
@@ -1662,17 +1663,17 @@ In the example below, if the author’s intention was to match using the value o
 Labels of tuple arguments and enum associated values are omitted when binding a value to a variable with the same name as the label.
 
 ```swift
-enum BinaryTree<Element> {
-  indirect case subtree(left: BinaryTree<Element>, right: BinaryTree<Element>)
-  case leaf(element: Element)
-}
-
-switch treeNode {
-case .subtree(let left, let right):
-  // ...
-case .leaf(let element):
-  // ...
-}
+✅  enum BinaryTree<Element> {
+✅    indirect case subtree(left: BinaryTree<Element>, right: BinaryTree<Element>)
+✅    case leaf(element: Element)
+✅  }
+✅  
+✅  switch treeNode {
+✅  case .subtree(let left, let right):
+✅    // ...
+✅  case .leaf(let element):
+✅    // ...
+✅  }
 ```
 
 Including the labels adds noise that is redundant and lacking useful information:
@@ -1690,7 +1691,7 @@ Including the labels adds noise that is redundant and lacking useful information
 
 Assigning variables through a tuple pattern (sometimes referred to as a tuple shuffle) is only permitted if the left-hand side of the assignment is unlabeled.
 ```swift
-let (a, b) = (y: 4, x: 5.0)
+✅  let (a, b) = (y: 4, x: 5.0)
 ```
 ```swift
 ⛔  let (x: a, y: b) = (y: 4, x: 5.0)
@@ -1712,40 +1713,40 @@ Integer and string literals in Swift do not have an intrinsic type. For example,
 Thus, when a literal is used to initialize a value of a type other than its default, and when that type cannot be inferred otherwise by context, specify the type explicitly in the declaration or use an as expression to coerce it.
 
 ```swift
-// Without a more explicit type, x1 will be inferred as type Int.
-let x1 = 50
-
-// These are explicitly type Int32.
-let x2: Int32 = 50
-let x3 = 50 as Int32
-
-// Without a more explicit type, y1 will be inferred as type String.
-let y1 = "a"
-
-// These are explicitly type Character.
-let y2: Character = "a"
-let y3 = "a" as Character
-
-// These are explicitly type UnicodeScalar.
-let y4: UnicodeScalar = "a"
-let y5 = "a" as UnicodeScalar
-
-func writeByte(_ byte: UInt8) {
-  // ...
-}
-// Inference also occurs for function arguments, so 50 is a UInt8 without
-// explicitly coercion.
-writeByte(50)
+✅  // Without a more explicit type, x1 will be inferred as type Int.
+✅  let x1 = 50
+✅  
+✅  // These are explicitly type Int32.
+✅  let x2: Int32 = 50
+✅  let x3 = 50 as Int32
+✅  
+✅  // Without a more explicit type, y1 will be inferred as type String.
+✅  let y1 = "a"
+✅  
+✅  // These are explicitly type Character.
+✅  let y2: Character = "a"
+✅  let y3 = "a" as Character
+✅  
+✅  // These are explicitly type UnicodeScalar.
+✅  let y4: UnicodeScalar = "a"
+✅  let y5 = "a" as UnicodeScalar
+✅  
+✅  func writeByte(_ byte: UInt8) {
+✅    // ...
+✅  }
+✅  // Inference also occurs for function arguments, so 50 is a UInt8 without
+✅  // explicitly coercion.
+✅  writeByte(50)
 ```
 
 The compiler will emit errors appropriately for invalid literal coercions if, for example, a number does not fit into the integer type or a multi-character string is coerced to a character. So while the following examples emit errors, they are “good” because the errors are caught at compile-time and for the right reasons.
 
 ```swift
-// error: integer literal '9223372036854775808' overflows when stored into 'Int64'
-let a = 0x8000_0000_0000_0000 as Int64
-
-// error: cannot convert value of type 'String' to type 'Character' in coercion
-let b = "ab" as Character
+✅  // error: integer literal '9223372036854775808' overflows when stored into 'Int64'
+✅  let a = 0x8000_0000_0000_0000 as Int64
+✅  
+✅  // error: cannot convert value of type 'String' to type 'Character' in coercion
+✅  let b = "ab" as Character
 ```
 
 Using initializer syntax for these types of coercions can lead to misleading compiler errors, or worse, hard-to-debug runtime errors.
@@ -1770,10 +1771,10 @@ Using initializer syntax for these types of coercions can lead to misleading com
 
 ### Playground Literals
 
-The graphically-rendered playground literals #colorLiteral(...), #imageLiteral(...), and #fileLiteral(...) are forbidden in non-playground production code. They are permitted in playground sources.
+The graphically-rendered playground literals `#colorLiteral(...)`, `#imageLiteral(...)`, and `#fileLiteral(...)` are forbidden in non-playground production code. They are permitted in playground sources.
 
 ```swift
-let color = UIColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0)
+✅  let color = UIColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0)
 ```
 ```swift
 ⛔  let color = #colorLiteral(red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0)
@@ -1781,11 +1782,11 @@ let color = UIColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0)
 
 ### Trapping vs. Overflowing Arithmetic
 
-The standard (trapping-on-overflow) arithmetic and bitwise operators (+, -, *, <<, and >>) are used for most normal operations, rather than the masking operations (preceded by &). Trapping on overflow is safer because it prevents bad data from propagating through other layers of the system.
+The standard (trapping-on-overflow) arithmetic and bitwise operators (+, -, *, <<, and >>) are used for most normal operations, rather than the masking operations (preceded by `&`). Trapping on overflow is safer because it prevents bad data from propagating through other layers of the system.
 
 ```swift
-// GOOD. Overflow will not cause the balance to go negative.
-let newBankBalance = oldBankBalance + recentHugeProfit
+✅  // GOOD. Overflow will not cause the balance to go negative.
+✅  let newBankBalance = oldBankBalance + recentHugeProfit
 ```
 ```swift
 ⛔  // AVOID. Overflow will cause the balance to go negative if the summands are
@@ -1796,11 +1797,11 @@ let newBankBalance = oldBankBalance + recentHugeProfit
 Masking operations are comparatively rare but are permitted (and in fact necessary for correctness) in problem domains that use modular arithmetic, such as cryptography, big-integer implementations, hash functions, and so forth.
 
 ```swift
-var hashValue: Int {
-  // GOOD. What matters here is the distribution of the bit pattern rather than
-  // the actual numeric value.
-  return foo.hashValue &+ 31 * (bar.hashValue &+ 31 &* baz.hashValue)
-}
+✅  var hashValue: Int {
+✅    // GOOD. What matters here is the distribution of the bit pattern rather than
+✅    // the actual numeric value.
+✅    return foo.hashValue &+ 31 * (bar.hashValue &+ 31 &* baz.hashValue)
+✅  }
 ```
 ```swift
 ⛔  var hashValue: Int {
@@ -1838,15 +1839,15 @@ An example of a prohibited case of operator repurposing would be to overload * a
 Documentation comments are written using the format where each line is preceded by a triple slash (///). Javadoc-style block comments (/** ... */) are not permitted.
 
 ```swift
-/// Returns the numeric value of the given digit represented as a Unicode scalar.
-///
-/// - Parameters:
-///   - digit: The Unicode scalar whose numeric value should be returned.
-///   - radix: The radix, between 2 and 36, used to compute the numeric value.
-/// - Returns: The numeric value of the scalar.
-func numericValue(of digit: UnicodeScalar, radix: Int = 10) -> Int {
-  // ...
-}
+✅  /// Returns the numeric value of the given digit represented as a Unicode scalar.
+✅  ///
+✅  /// - Parameters:
+✅  ///   - digit: The Unicode scalar whose numeric value should be returned.
+✅  ///   - radix: The radix, between 2 and 36, used to compute the numeric value.
+✅  /// - Returns: The numeric value of the scalar.
+✅  func numericValue(of digit: UnicodeScalar, radix: Int = 10) -> Int {
+✅    // ...
+✅  }
 ```
 ```swift
 ⛔  /**
@@ -1883,16 +1884,16 @@ If more detail is needed than can be stated in the summary, additional paragraph
 The single-sentence summary is not necessarily a complete sentence; for example, method summaries are generally written as verb phrases without “this method […]” because it is already implied as the subject and writing it out would be redundant. Likewise, properties are often written as noun phrases without “this property is […]”. In any case, however, they are still terminated with a period.
 
 ```swift
-/// The background color of the view.
-var backgroundColor: UIColor
-
-/// Returns the sum of the numbers in the given array.
-///
-/// - Parameter numbers: The numbers to sum.
-/// - Returns: The sum of the numbers.
-func sum(_ numbers: [Int]) -> Int {
-  // ...
-}
+✅  /// The background color of the view.
+✅  var backgroundColor: UIColor
+✅  
+✅  /// Returns the sum of the numbers in the given array.
+✅  ///
+✅  /// - Parameter numbers: The numbers to sum.
+✅  /// - Returns: The sum of the numbers.
+✅  func sum(_ numbers: [Int]) -> Int {
+✅    // ...
+✅  }
 ```
 ```swift
 ⛔  /// This property is the background color of the view.
@@ -1920,26 +1921,26 @@ The content following the Parameter(s), Returns, and Throws tags should be termi
 When a method takes a single argument, the singular inline form of the Parameter tag is used. When a method takes multiple arguments, the grouped plural form Parameters is used and each argument is written as an item in a nested list with only its name as the tag.
 
 ```swift
-/// Returns the output generated by executing a command.
-///
-/// - Parameter command: The command to execute in the shell environment.
-/// - Returns: A string containing the contents of the invoked process's
-///   standard output.
-func execute(command: String) -> String {
-  // ...
-}
-
-/// Returns the output generated by executing a command with the given string
-/// used as standard input.
-///
-/// - Parameters:
-///   - command: The command to execute in the shell environment.
-///   - stdin: The string to use as standard input.
-/// - Returns: A string containing the contents of the invoked process's
-///   standard output.
-func execute(command: String, stdin: String) -> String {
-  // ...
-}
+✅  /// Returns the output generated by executing a command.
+✅  ///
+✅  /// - Parameter command: The command to execute in the shell environment.
+✅  /// - Returns: A string containing the contents of the invoked process's
+✅  ///   standard output.
+✅  func execute(command: String) -> String {
+✅    // ...
+✅  }
+✅  
+✅  /// Returns the output generated by executing a command with the given string
+✅  /// used as standard input.
+✅  ///
+✅  /// - Parameters:
+✅  ///   - command: The command to execute in the shell environment.
+✅  ///   - stdin: The string to use as standard input.
+✅  /// - Returns: A string containing the contents of the invoked process's
+✅  ///   standard output.
+✅  func execute(command: String, stdin: String) -> String {
+✅    // ...
+✅  }
 ```
 
 The following examples are incorrect, because they use the plural form of Parameters for a single parameter or the singular form Parameter for multiple parameters.
@@ -2011,6 +2012,9 @@ The next example is more subtle, but it is an example of documentation that is n
 In general, if you find yourself writing documentation that simply repeats information that is obvious from the source and sugaring it with words like “a representation of,” then leave the comment out entirely.
 
 However, it is not appropriate to cite this exception to justify omitting relevant information that a typical reader might need to know. For example, for a property named canonicalName, don’t omit its documentation (with the rationale that it would only say /// The canonical name.) if a typical reader may have no idea what the term “canonical name” means in that context. Use the documentation as an opportunity to define the term.
+
+✅
+⛔
 
 # Acknowledgements
 
