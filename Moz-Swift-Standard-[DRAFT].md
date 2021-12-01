@@ -1,16 +1,51 @@
 # Overview 
 
-This document outlines the guidelines that Mozilla follows for Swift based development. It is a living document, and will change over time. One thing to point out before diving into the particulars: it should be understood that you should never make your code less readable simply out of fear that some programs might not handle the code correctly. If that should happen, the underlying assumption should be that those programs are faulty and must be updated.
+## Introduction
+
+This document outlines the guidelines that Mozilla follows for Swift based development. It is a living document, and, as such, is expected to change over time.
+
+One thing to point out before diving into the particulars: it should be understood that you should never make your code less readable simply out of fear that some programs might not handle the code correctly. If that should happen, the underlying assumption should be that those programs are faulty and must be updated.
 
 **It is our understanding that in software development, code is read more that it is written, and therefore, a style-guide's mission is to ensure and increase the readability and the clarity of written code.**
 
-# Mozilla Swift Style Guide
+## Goals
+
+As such, following this guide should:
+* Make code easier to read
+* Make code easier to maintain
+* Speed up understanding of unfamilliar code
+* Reduce simple programmer errors
+* Keep PR review discussions on logic, rather than style
+* Rules should be, for the most part, lintable
+
+### Notes
+* This document is in addition to Swift API Design Guidelines, and none of these rules should contradict that document.
+* These rules should, in general, not fight Xcode behaviours like `^`+`I` indentation
+
+# Style Guide
+
+## Xcode Formatting
+
+### Line length
+
+Lines should be around 90-100 characters in length. This will make code easier to read across multiple lines. It is recommended to turn `Page guide at column: 90` on in your Xcode settings, to help you stay within this limit.
+
+Strict enforcement of this rule will apply at 130 characters, to limit the cases where manual cleanup is required.
+
+### Indentation
+
+Xcode's default indentation of using 4 spaces instead of a Tab character should be followed.
+
+### Trailing Whitespace
+
+The option to trim trailing whitespace in Xcode should be enabled.
 
 ## Source File Basics
 
 ### File Names
 
 * The name of a source file should reflect the primary entity found in that file, regardless of what type of entity it is. So a file containing a single type `MyType` is named `MyType.swift`
+
 * A file containing a type MyType along with some top-level helper functions/types should also be named `MyType.swift` because the top-level helpers are not the primary entity.
 * A file that adds a single extension to a type `MyType` that adds protocol conformance (to, say) `MyProtocol` is named `MyType+MyProtocol.swift`.
 * A file that adds multiple extensions to a type `MyType` that add conformances, nested types, or other functionality to a type can be named more generally, as long as it is prefixed with `MyType+` (for example, (`MyType+Additions.swift`)
@@ -2013,8 +2048,6 @@ In general, if you find yourself writing documentation that simply repeats infor
 
 However, it is not appropriate to cite this exception to justify omitting relevant information that a typical reader might need to know. For example, for a property named canonicalName, don’t omit its documentation (with the rationale that it would only say /// The canonical name.) if a typical reader may have no idea what the term “canonical name” means in that context. Use the documentation as an opportunity to define the term.
 
-✅
-⛔
 
 # Acknowledgements
 
