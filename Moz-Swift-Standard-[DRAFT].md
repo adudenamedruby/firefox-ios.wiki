@@ -210,14 +210,14 @@ When deciding on the logical order of members, it is helpful for readers and fut
 
 ```swift
 ✅  func printSum(_ a: Int, _ b: Int) {
-✅    let sum = a + b
-✅    print(sum)
+✅      let sum = a + b
+✅      print(sum)
 ✅  }
 ```
 ```swift
 ⛔  func printSum(_ a: Int, _ b: Int) {
-⛔    let sum = a + b;
-⛔    print(sum);
+⛔      let sum = a + b;
+⛔      print(sum);
 ⛔  }
 ```
 
@@ -239,8 +239,8 @@ When deciding on the logical order of members, it is helpful for readers and fut
 ✅  let squares = numbers.map { $0 * $0 }
 ✅  
 ✅  var someProperty: Int {
-✅    get { return otherObject.property }
-✅    set { otherObject.property = newValue }
+✅      get { return otherObject.property }
+✅      set { otherObject.property = newValue }
 ✅  }
 ✅  
 ✅  var someProperty: Int { return otherObject.somethingElse() }
@@ -248,7 +248,7 @@ When deciding on the logical order of members, it is helpful for readers and fut
 ✅  required init?(coder aDecoder: NSCoder) { fatalError("no coder") }
 ```
 
-Wrapping the body of a single-statement block onto its own line is always allowed. Exercise best judgment when deciding whether to place a conditional statement and its body on the same line. For example, single line conditionals work well for early-return and basic cleanup tasks, but less so when the body contains a function call with significant logic. *When in doubt, write it as a multi-line statement.*
+* Wrapping the body of a single-statement block onto its own line is always allowed. Exercise best judgment when deciding whether to place a conditional statement and its body on the same line. For example, single line conditionals work well for early-return and basic cleanup tasks, but less so when the body contains a function call with significant logic. *When in doubt, write it as a multi-line statement.*
 
 ### Line Wrapping
 
@@ -289,24 +289,23 @@ Using these concepts, the cardinal rules for line-wrapping are:
 
 ```swift
 ✅    public func index<Elements: Collection, Element>(
-✅      of element: Element,
-✅      in collection: Elements
+✅        of element: Element,
+✅        in collection: Elements
 ✅    ) -> Elements.Index?
 ✅    where
-✅      Elements.Element == Element,
-✅      Element: Equatable
+✅        Elements.Element == Element,
+✅        Element: Equatable
 ✅    {  // GOOD.
-✅      for current in elements {
-✅        // ...
-✅      }
+✅        for current in elements {
+✅          // ...
+✅        }
 ✅    }
 ```
 ```swift
 ⛔    public func index<Elements: Collection, Element>(
 ⛔      of element: Element,
 ⛔      in collection: Elements
-⛔    ) -> Elements.Index?
-⛔    where
+⛔    ) -> Elements.Index? where
 ⛔      Elements.Element == Element,
 ⛔      Element: Equatable {  // AVOID.
 ⛔      for current in elements {
@@ -315,12 +314,10 @@ Using these concepts, the cardinal rules for line-wrapping are:
 ⛔    }
 ```
 
-For declarations that contain a `where` clause followed by generic constraints, additional rules apply:
+* For declarations that contain a `where` clause followed by generic constraints, additional rules apply:
 
-1. If the generic constraint list exceeds the column limit when placed on the same line as the return type, then a line break is first inserted before the `where` keyword and the where keyword is indented at the same level as the original line.
-2. If the generic constraint list still exceeds the column limit after inserting the line break above, then the constraint list is oriented vertically with a line break after the `where` keyword and a line break after the final constraint.
-
-Concrete examples of this are shown in the relevant subsections below.
+    1. If the generic constraint list exceeds the column limit when placed on the same line as the return type, then a line break is first inserted before the `where` keyword and the where keyword is indented at the same level as the original line.
+    2. If the generic constraint list still exceeds the column limit after inserting the line break above, then the constraint list is oriented vertically with a line break after the `where` keyword and a line break after the final constraint.
 
 This line-wrapping style ensures that the different parts of a declaration are *quickly and easily identifiable to the reader* by using indentation and line breaks, while also preserving the same indentation level for those parts throughout the file. Specifically, it prevents the zig-zag effect that would be present if the arguments are indented based on opening parentheses, as is common in other languages:
 
@@ -346,12 +343,12 @@ Applying the rules above from left to right gives us the following line-wrapping
 
 ```swift
 ✅  public func index<Elements: Collection, Element>(
-✅    of element: Element,
-✅    in collection: Elements
+✅      of element: Element,
+✅      in collection: Elements
 ✅  ) -> Elements.Index? where Elements.Element == Element, Element: Equatable {
-✅    for current in elements {
-✅      // ...
-✅    }
+✅      for current in elements {
+✅        // ...
+✅      }
 ✅  }
 ```
 
@@ -359,9 +356,9 @@ Function declarations in protocols that are terminated with a closing parenthesi
 
 ```swift
 ✅  public protocol ContrivedExampleDelegate {
-✅    func contrivedExample(
-✅      _ contrivedExample: ContrivedExample,
-✅      willDoSomethingTo someValue: SomeValue)
+✅      func contrivedExample(
+✅          _ contrivedExample: ContrivedExample,
+✅          willDoSomethingTo someValue: SomeValue)
 ✅  }
 ```
 
@@ -369,12 +366,12 @@ If types are complex and/or deeply nested, individual elements in the arguments/
 
 ```swift
 ✅  public func performanceTrackingIndex<Elements: Collection, Element>(
-✅    of element: Element,
-✅    in collection: Elements
+✅      of element: Element,
+✅      in collection: Elements
 ✅  ) -> (
-✅    Element.Index?,
-✅    PerformanceTrackingIndexStatistics.Timings,
-✅    PerformanceTrackingIndexStatistics.SpaceUsed
+✅      Element.Index?,
+✅      PerformanceTrackingIndexStatistics.Timings,
+✅      PerformanceTrackingIndexStatistics.SpaceUsed
 ✅  ) {
 ✅    // ...
 ✅  }
@@ -396,43 +393,43 @@ The examples below apply equally to class, struct, enum, extension, and protocol
 
 ```swift
 ✅  class MyClass:
-✅    MySuperclass,
-✅    MyProtocol,
-✅    SomeoneElsesProtocol,
-✅    SomeFrameworkProtocol
+✅      MySuperclass,
+✅      MyProtocol,
+✅      SomeoneElsesProtocol,
+✅      SomeFrameworkProtocol
 ✅  {
-✅    // ...
+✅      // ...
 ✅  }
 ✅  
 ✅  class MyContainer<Element>:
-✅    MyContainerSuperclass,
-✅    MyContainerProtocol,
-✅    SomeoneElsesContainerProtocol,
-✅    SomeFrameworkContainerProtocol
+✅      MyContainerSuperclass,
+✅      MyContainerProtocol,
+✅      SomeoneElsesContainerProtocol,
+✅      SomeFrameworkContainerProtocol
 ✅  {
-✅    // ...
+✅      // ...
 ✅  }
 ✅  
 ✅  class MyContainer<BaseCollection>:
-✅    MyContainerSuperclass,
-✅    MyContainerProtocol,
-✅    SomeoneElsesContainerProtocol,
-✅    SomeFrameworkContainerProtocol
+✅      MyContainerSuperclass,
+✅      MyContainerProtocol,
+✅      SomeoneElsesContainerProtocol,
+✅      SomeFrameworkContainerProtocol
 ✅  where BaseCollection: Collection {
-✅    // ...
+✅      // ...
 ✅  }
 ✅  
 ✅  class MyContainer<BaseCollection>:
-✅    MyContainerSuperclass,
-✅    MyContainerProtocol,
-✅    SomeoneElsesContainerProtocol,
-✅    SomeFrameworkContainerProtocol
+✅      MyContainerSuperclass,
+✅      MyContainerProtocol,
+✅      SomeoneElsesContainerProtocol,
+✅      SomeFrameworkContainerProtocol
 ✅  where
-✅    BaseCollection: Collection,
-✅    BaseCollection.Element: Equatable,
-✅    BaseCollection.Element: SomeOtherProtocolOnlyUsedToForceLineWrapping
+✅      BaseCollection: Collection,
+✅      BaseCollection.Element: Equatable,
+✅      BaseCollection.Element: SomeOtherProtocolOnlyUsedToForceLineWrapping
 ✅  {
-✅    // ...
+✅      // ...
 ✅  }
 ```
 
@@ -444,12 +441,12 @@ The examples below apply equally to class, struct, enum, extension, and protocol
 
 ```swift
 ✅  let index = index(
-✅    of: veryLongElementVariableName,
-✅    in: aCollectionOfElementsThatAlsoHappensToHaveALongName)
+✅      of: veryLongElementVariableName,
+✅      in: aCollectionOfElementsThatAlsoHappensToHaveALongName)
 ✅  
 ✅  let index = index(
-✅    of: veryLongElementVariableName,
-✅    in: aCollectionOfElementsThatAlsoHappensToHaveALongName
+✅      of: veryLongElementVariableName,
+✅      in: aCollectionOfElementsThatAlsoHappensToHaveALongName
 ✅  )
 ```
 
@@ -474,30 +471,30 @@ The open brace (`{`) preceding the body of the control flow statement can either
 ✅  if aBooleanValueReturnedByAVeryLongOptionalThing() &&
 ✅     aDifferentBooleanValueReturnedByAVeryLongOptionalThing() &&
 ✅     yetAnotherBooleanValueThatContributesToTheWrapping() {
-✅    doSomething()
+✅      doSomething()
 ✅  }
 ✅  
 ✅  if aBooleanValueReturnedByAVeryLongOptionalThing() &&
 ✅     aDifferentBooleanValueReturnedByAVeryLongOptionalThing() &&
 ✅     yetAnotherBooleanValueThatContributesToTheWrapping()
 ✅  {
-✅    doSomething()
+✅      doSomething()
 ✅  }
 ✅  
 ✅  if let value = aValueReturnedByAVeryLongOptionalThing(),
 ✅     let value2 = aDifferentValueReturnedByAVeryLongOptionalThing() {
-✅    doSomething()
+✅      doSomething()
 ✅  }
 ✅  
 ✅  if let value = aValueReturnedByAVeryLongOptionalThing(),
 ✅     let value2 = aDifferentValueReturnedByAVeryLongOptionalThingThatForcesTheBraceToBeWrapped()
 ✅  {
-✅    doSomething()
+✅      doSomething()
 ✅  }
 ✅  
 ✅  for element in collection
 ✅      where element.happensToHaveAVeryLongPropertyNameThatYouNeedToCheck {
-✅    doSomething()
+✅      doSomething()
 ✅  }
 ✅  
 ```
@@ -540,7 +537,9 @@ The open brace (`{`) preceding the body of the control flow statement can either
 ```
 #### Horizontal Whitespace
 
-> Terminology note: In this section, horizontal whitespace refers to interior space. These rules are never interpreted as requiring or forbidding additional space at the start of a line.
+> **Terminology**
+>
+> In this section, horizontal whitespace refers to interior space. These rules are never interpreted as requiring or forbidding additional space at the start of a line.
 
 Beyond where required by the language or other style rules, and apart from literals and comments, a single Unicode space also appears in the following places only:
 
@@ -767,16 +766,16 @@ A single blank line appears in the following locations:
 
 ```swift
 ✅  if x == 0 {
-✅    print("x is zero")
+✅      print("x is zero")
 ✅  }
 
 ✅  if (x == 0 || y == 1) && z == 2 {
-✅    print("...")
+✅      print("...")
 ✅  }
 ```
 ```swift
 ⛔  if (x == 0) {
-⛔        print("x is zero")
+⛔      print("x is zero")
 ⛔  }
 
 ⛔  if ((x == 0 || y == 1) && z == 2) {
@@ -870,19 +869,19 @@ A single blank line appears in the following locations:
 
 ```swift
 ✅  public enum Token {
-✅    case comma
-✅    case semicolon
-✅    case identifier
+✅      case comma
+✅      case semicolon
+✅      case identifier
 ✅  }
 
 ✅  public enum Token {
-✅    case comma, semicolon, identifier
+✅      case comma, semicolon, identifier
 ✅  }
 
 ✅  public enum Token {
-✅    case comma
-✅    case semicolon
-✅    case identifier(String)
+✅      case comma
+✅      case semicolon
+✅      case identifier(String)
 ✅  }
 ```
 ```swift
@@ -916,8 +915,8 @@ A single blank line appears in the following locations:
 ```
 ```swift
 ⛔  public enum BinaryTree<Element> {
-⛔    indirect case node(element: Element, left: BinaryTree, right: BinaryTree)
-⛔    case empty()  // AVOID.
+⛔      indirect case node(element: Element, left: BinaryTree, right: BinaryTree)
+⛔      case empty()  // AVOID.
 ⛔  }
 ```
 
@@ -928,15 +927,15 @@ A single blank line appears in the following locations:
     // Here, the cases are arranged in numerical order based on the 
     // HTTP status code, and blank lines are used to separate groups.
 ✅  public enum HTTPStatus: Int {
-✅    case ok = 200
+✅      case ok = 200
 ✅  
-✅    case badRequest = 400
-✅    case notAuthorized = 401
-✅    case paymentRequired = 402
-✅    case forbidden = 403
-✅    case notFound = 404
+✅      case badRequest = 400
+✅      case notAuthorized = 401
+✅      case paymentRequired = 402
+✅      case forbidden = 403
+✅      case notFound = 404
 ✅  
-✅    case internalServerError = 500
+✅      case internalServerError = 500
 ✅  }
 ```
 
@@ -946,13 +945,13 @@ A single blank line appears in the following locations:
     // meaningful groupings of related values has been lost.
 
 ⛔  public enum HTTPStatus: Int {
-⛔    case badRequest = 400
-⛔    case forbidden = 403
-⛔    case internalServerError = 500
-⛔    case notAuthorized = 401
-⛔    case notFound = 404
-⛔    case ok = 200
-⛔    case paymentRequired = 402
+⛔      case badRequest = 400
+⛔      case forbidden = 403
+⛔      case internalServerError = 500
+⛔      case notAuthorized = 401
+⛔      case notFound = 404
+⛔      case ok = 200
+⛔      case paymentRequired = 402
 ⛔  }
 ```
 
@@ -962,11 +961,11 @@ A single blank line appears in the following locations:
 
 ```swift
 ✅  func greetEnthusiastically(_ nameProvider: () -> String) {
-✅    print("Hello, \(nameProvider())! It's a pleasure to see you!")
+✅      print("Hello, \(nameProvider())! It's a pleasure to see you!")
 ✅  }
 ✅  
 ✅  func greetApathetically(_ nameProvider: () -> String) {
-✅    print("Oh, look. It's \(nameProvider()).")
+✅      print("Oh, look. It's \(nameProvider()).")
 ✅  }
 ✅  
 ✅  greetEnthusiastically { "John" }
@@ -974,11 +973,11 @@ A single blank line appears in the following locations:
 ```
 ```swift
 ⛔  func greet(enthusiastically nameProvider: () -> String) {
-⛔    print("Hello, \(nameProvider())! It's a pleasure to see you!")
+⛔      print("Hello, \(nameProvider())! It's a pleasure to see you!")
 ⛔  }
 ⛔  
 ⛔  func greet(apathetically nameProvider: () -> String) {
-⛔    print("Oh, look. It's \(nameProvider()).")
+⛔      print("Oh, look. It's \(nameProvider()).")
 ⛔  }
 ⛔  
 ⛔  greet { "John" }  // error: ambiguous use of 'greet'
@@ -988,22 +987,23 @@ A single blank line appears in the following locations:
 
 ```swift
 ✅  UIView.animate(
-✅    withDuration: 0.5,
-✅    animations: {
-✅      // ...
-✅    },
-✅    completion: { finished in
-✅      // ...
-✅    })
+✅      withDuration: 0.5,
+✅      animations: {
+✅          // ...
+✅      },
+✅      completion: { finished in
+✅          // ...
+✅      }
+✅  )
 ```
 ```swift
 ⛔  UIView.animate(
-⛔    withDuration: 0.5,
-⛔    animations: {
-⛔      // ...
-⛔    }) { finished in
-⛔      // ...
-⛔    }
+⛔      withDuration: 0.5,
+⛔      animations: {
+⛔          // ...
+⛔      }) { finished in
+⛔          // ...
+⛔      }
 ```
 
 * If a function has a single closure argument and it is the final argument, then it is always called using trailing closure syntax, except in the following cases to resolve ambiguity or parsing errors:
@@ -1013,21 +1013,21 @@ A single blank line appears in the following locations:
 
 ```swift
 ✅  Timer.scheduledTimer(timeInterval: 30, repeats: false) { timer in
-✅    print("Timer done!")
+✅      print("Timer done!")
 ✅  }
 ✅  
 ✅  if let firstActive = list.first(where: { $0.isActive }) {
-✅    process(firstActive)
+✅      process(firstActive)
 ✅  }
 ```
 ```swift
 ⛔  Timer.scheduledTimer(timeInterval: 30, repeats: false, block: { timer in
-⛔    print("Timer done!")
+⛔      print("Timer done!")
 ⛔  })
 ⛔  
 ⛔  // This example fails to compile.
 ⛔  if let firstActive = list.first { $0.isActive } {
-⛔    process(firstActive)
+⛔      process(firstActive)
 ⛔  }
 ```
 
@@ -1047,16 +1047,16 @@ A single blank line appears in the following locations:
 
 ```swift
 ✅  let configurationKeys = [
-✅    "bufferSize",
-✅    "compression",
-✅    "encoding"
+✅      "bufferSize",
+✅      "compression",
+✅      "encoding"
 ✅  ]
 ```
 ```swift
 ⛔  let configurationKeys = [
-⛔    "bufferSize",
-⛔    "compression",
-⛔    "encoding",
+⛔      "bufferSize",
+⛔      "compression",
+⛔      "encoding",
 ⛔  ]
 ```
 
@@ -1133,14 +1133,14 @@ A single blank line appears in the following locations:
 ```
 ```swift
 ⛔  public struct Person {
-⛔    public let name: String
-⛔    public let phoneNumber: String
+⛔      public let name: String
+⛔      public let phoneNumber: String
 ⛔  
-⛔    // AVOID.
-⛔    public init(name otherName: String, phoneNumber otherPhoneNumber: String) {
-⛔      name = otherName
-⛔      phoneNumber = otherPhoneNumber
-⛔    }
+⛔      // AVOID.
+⛔      public init(name otherName: String, phoneNumber otherPhoneNumber: String) {
+⛔          name = otherName
+⛔          phoneNumber = otherPhoneNumber
+⛔      }
 ⛔  }
 ```
 
@@ -1150,28 +1150,28 @@ A single blank line appears in the following locations:
 
 ```swift
 ✅  public class UIColor {
-✅    public class var red: UIColor {                // GOOD.
-✅      // ...
-✅    }
+✅      public class var red: UIColor {                // GOOD.
+✅        // ...
+✅      }
 ✅  }
 ✅  
 ✅  public class URLSession {
-✅    public class var shared: URLSession {          // GOOD.
-✅      // ...
-✅    }
+✅      public class var shared: URLSession {          // GOOD.
+✅          // ...
+✅      }
 ✅  }
 ```
 ```swift
 ⛔  public class UIColor {
-⛔    public class var redColor: UIColor {           // AVOID.
-⛔      // ...
-⛔    }
+⛔      public class var redColor: UIColor {           // AVOID.
+⛔          // ...
+⛔      }
 ⛔  }
 ⛔  
 ⛔  public class URLSession {
-⛔    public class var sharedSession: URLSession {   // AVOID.
-⛔      // ...
-⛔    }
+⛔      public class var sharedSession: URLSession {   // AVOID.
+⛔          // ...
+⛔      }
 ⛔  }
 ```
 
@@ -1223,9 +1223,9 @@ For methods that take additional arguments after the delegate’s source object,
 
 ```swift
 ✅    func tableView(
-✅      _ tableView: UITableView,
-✅      willDisplayCell cell: UITableViewCell,
-✅      forRowAt indexPath: IndexPath)
+✅        _ tableView: UITableView,
+✅        willDisplayCell cell: UITableViewCell,
+✅        forRowAt indexPath: IndexPath)
 ```
 
 * If the method returns `Bool`, the second argument is labeled with an indicative or conditional verb phrase that describes the return value in terms of the argument, and any other arguments (if present) provide further context.
@@ -1242,8 +1242,8 @@ For methods that take additional arguments after the delegate’s source object,
 
 ```swift
 ✅    func tableView(
-✅      _ tableView: UITableView,
-✅      heightForRowAt indexPath: IndexPath
+✅        _ tableView: UITableView,
+✅        heightForRowAt indexPath: IndexPath
 ✅    ) -> CGFloat
 ```
 
@@ -1303,14 +1303,14 @@ The `get` block for a read-only computed property is omitted and its body is dir
 
 ```swift
 ✅  var totalCost: Int {
-✅    return items.sum { $0.cost }
+✅      return items.sum { $0.cost }
 ✅  }
 ```
 ```swift
 ⛔  var totalCost: Int {
-⛔    get {
-⛔      return items.sum { $0.cost }
-⛔    }
+⛔      get {
+⛔          return items.sum { $0.cost }
+⛔      }
 ⛔  }
 ```
 
@@ -1320,18 +1320,18 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 
 ```swift
 ✅  func enumeratedDictionary<Element>(
-✅    from values: [Element],
-✅    start: Array<Element>.Index? = nil
+✅      from values: [Element],
+✅      start: Array<Element>.Index? = nil
 ✅  ) -> [Int: Element] {
-✅    // ...
+✅      // ...
 ✅  }
 ```
 ```swift
 ⛔  func enumeratedDictionary<Element>(
-⛔    from values: Array<Element>,
-⛔    start: Optional<Array<Element>.Index> = nil
+⛔      from values: Array<Element>,
+⛔      start: Optional<Array<Element>.Index> = nil
 ⛔  ) -> Dictionary<Int, Element> {
-⛔    // ...
+⛔      // ...
 ⛔  }
 ```
 
@@ -1341,7 +1341,7 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 
 ```swift
 ✅  func doSomething() {
-✅    // ...
+✅      // ...
 ✅  }
 ✅  
 ✅  let callback: () -> Void
@@ -1349,11 +1349,11 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 
 ```swift
 ⛔  func doSomething() -> Void {
-⛔    // ...
+⛔      // ...
 ⛔  }
 ⛔  
 ⛔  func doSomething2() -> () {
-⛔    // ...
+⛔      // ...
 ⛔  }
 ⛔  
 ⛔  let callback: () -> ()
@@ -1367,25 +1367,25 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 
 ```swift
 ✅  func index(of thing: Thing, in things: [Thing]) -> Int? {
-✅    // ...
+✅      // ...
 ✅  }
 ✅  
 ✅  if let index = index(of: thing, in: lotsOfThings) {
-✅    // Found it.
+✅      // Found it.
 ✅  } else {
-✅    // Didn't find it.
+✅      // Didn't find it.
 ✅  }
 ```
 ```swift
 ⛔  func index(of thing: Thing, in things: [Thing]) -> Int {
-⛔    // ...
+⛔      // ...
 ⛔  }
 ⛔  
 ⛔  let index = index(of: thing, in: lotsOfThings)
 ⛔  if index != -1 {
-⛔    // Found it.
+⛔      // Found it.
 ⛔  } else {
-⛔    // Didn't find it.
+⛔      // Didn't find it.
 ⛔  }
 ```
 
@@ -1393,9 +1393,9 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 
 ```swift
 ✅  struct Int17 {
-✅    init?(_ string: String) {
-✅      // ...
-✅    }
+✅      init?(_ string: String) {
+✅          // ...
+✅      }
 ✅  }
 ```
 
@@ -1403,7 +1403,7 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 
 ```swift
 ✅  if value != nil {
-✅    print("value was not nil")
+✅      print("value was not nil")
 ✅  }
 ```
 ```swift
@@ -1411,7 +1411,7 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
     // binding syntax, obfuscates the intent by appearing to unwrap
     // the value and then immediately throw it away.
 ⛔  if let _ = value {
-⛔    print("value was not nil")
+⛔      print("value was not nil")
 ⛔  }
 ```
 
@@ -1495,15 +1495,15 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 >
 >```swift
 >✅  class SomeViewController: UIViewController {
->✅    @IBOutlet var button: UIButton!
+>✅      @IBOutlet var button: UIButton!
 >✅  
->✅    override func viewDidLoad() {
->✅      populateLabel(for: button)
->✅    }
+>✅      override func viewDidLoad() {
+>✅          populateLabel(for: button)
+>✅      }
 >✅  
->✅    private func populateLabel(for button: UIButton) {
->✅      // ...
->✅    }
+>✅      private func populateLabel(for button: UIButton) {
+>✅          // ...
+>✅      }
 >✅  }
 >```
 >
@@ -1519,25 +1519,25 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 
 ```swift
 ✅  extension String {
-✅    public var isUppercase: Bool {
-✅      // ...
-✅    }
+✅      public var isUppercase: Bool {
+✅          // ...
+✅      }
 ✅  
-✅    public var isLowercase: Bool {
-✅      // ...
-✅    }
+✅      public var isLowercase: Bool {
+✅          // ...
+✅      }
 ✅  }
 ```
 
 ```swift
 ⛔  public extension String {
-⛔    var isUppercase: Bool {
-⛔      // ...
-⛔    }
+⛔      var isUppercase: Bool {
+⛔        // ...
+⛔      }
 ⛔  
-⛔    var isLowercase: Bool {
-⛔      // ...
-⛔    }
+⛔      var isLowercase: Bool {
+⛔        // ...
+⛔      }
 ⛔  }
 ```
 
@@ -1547,26 +1547,26 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 
 ```swift
 ✅  class Parser {
-✅    enum Error: Swift.Error {
-✅      case invalidToken(String)
-✅      case unexpectedEOF
-✅    }
+✅      enum Error: Swift.Error {
+✅        case invalidToken(String)
+✅        case unexpectedEOF
+✅      }
 ✅  
-✅    func parse(text: String) throws {
-✅      // ...
-✅    }
+✅      func parse(text: String) throws {
+✅          // ...
+✅      }
 ✅  }
 ```
 ```swift
 ⛔  class Parser {
-⛔    func parse(text: String) throws {
-⛔      // ...
-⛔    }
+⛔      func parse(text: String) throws {
+⛔          // ...
+⛔      }
 ⛔  }
 ⛔  
 ⛔  enum ParseError: Error {
-⛔    case invalidToken(String)
-⛔    case unexpectedEOF
+⛔      case invalidToken(String)
+⛔      case unexpectedEOF
 ⛔  }
 ```
 
@@ -1576,18 +1576,18 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 
 ```swift
 ✅  enum Dimensions {
-✅    static let tileMargin: CGFloat = 8
-✅    static let tilePadding: CGFloat = 4
-✅    static let tileContentSize: CGSize(width: 80, height: 64)
+✅      static let tileMargin: CGFloat = 8
+✅      static let tilePadding: CGFloat = 4
+✅      static let tileContentSize: CGSize(width: 80, height: 64)
 ✅  }
 ```
 ```swift
 ⛔  struct Dimensions {
-⛔    private init() {}
+⛔      private init() {}
 ⛔  
-⛔    static let tileMargin: CGFloat = 8
-⛔    static let tilePadding: CGFloat = 4
-⛔    static let tileContentSize: CGSize(width: 80, height: 64)
+⛔      static let tileMargin: CGFloat = 8
+⛔      static let tilePadding: CGFloat = 4
+⛔      static let tileContentSize: CGSize(width: 80, height: 64)
 ⛔  }
 ```
 
@@ -1601,36 +1601,36 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 
 ```swift
 ✅  func discombobulate(_ objectWithValues: MyType?) throws -> Int {
-✅    guard let values = objectWithValues,
-✅          let first = values.array.first
-✅    else { throw DiscombobulationError.arrayWasEmpty }
+✅      guard let values = objectWithValues,
+✅            let first = values.array.first
+✅      else { throw DiscombobulationError.arrayWasEmpty }
 ✅ 
-✅    guard first >= 0 else {
-✅      throw DiscombobulationError.negativeEnergy
-✅    }
+✅      guard first >= 0 else {
+✅        throw DiscombobulationError.negativeEnergy
+✅      }
 ✅  
-✅    var result = 0
-✅    for value in values {
-✅      result += invertedCombobulatoryFactory(of: value)
-✅    }
-✅    return result
+✅      var result = 0
+✅      for value in values {
+✅          result += invertedCombobulatoryFactory(of: value)
+✅      }
+✅      return result
 ✅  }
 ```
 ```swift
 ⛔  func discombobulate(_ values: [Int]) throws -> Int {
-⛔    if let first = values.first {
-⛔      if first >= 0 {
-⛔        var result = 0
-⛔        for value in values {
-⛔          result += invertedCombobulatoryFactor(of: value)
-⛔        }
-⛔        return result
+⛔      if let first = values.first {
+⛔          if first >= 0 {
+⛔              var result = 0
+⛔              for value in values {
+⛔                  result += invertedCombobulatoryFactor(of: value)
+⛔              }
+⛔              return result
+⛔          } else {
+⛔            throw DiscombobulationError.negativeEnergy
+⛔          }
 ⛔      } else {
-⛔        throw DiscombobulationError.negativeEnergy
+⛔          throw DiscombobulationError.arrayWasEmpty
 ⛔      }
-⛔    } else {
-⛔      throw DiscombobulationError.arrayWasEmpty
-⛔    }
 ⛔  }
 ```
 
@@ -1642,14 +1642,14 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 
 ```swift
 ✅  for item in collection where item.hasProperty {
-✅    // ...
+✅      // ...
 ✅  }
 ```
 ```swift
 ⛔  for item in collection {
-⛔    if item.hasProperty {
-⛔      // ...
-⛔    }
+⛔      if item.hasProperty {
+⛔          // ...
+⛔      }
 ⛔  }
 ```
 
@@ -1685,8 +1685,8 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 
 ```swift
 ✅  enum DataPoint {
-✅    case unlabeled(Int)
-✅    case labeled(String, Int)
+✅      case unlabeled(Int)
+✅      case labeled(String, Int)
 ✅  }
 ✅  
 ✅  let label = "goodbye"
@@ -1695,7 +1695,7 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 ✅  // the pattern below matches only data points that have the label "goodbye".
 ✅  switch DataPoint.labeled("hello", 100) {
 ✅  case .labeled(label, let value):
-✅    // ...
+✅      // ...
 ✅  }
 ✅  
 ✅  // Writing `let` before each individual binding clarifies that the intent is to
@@ -1704,7 +1704,7 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 ✅  // matches data points with any string label.
 ✅  switch DataPoint.labeled("hello", 100) {
 ✅  case .labeled(let label, let value):
-✅    // ...
+✅      // ...
 ✅  }
 ```
 ```swift
@@ -1714,7 +1714,7 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
     // binding that applies to any string value:
 ⛔  switch DataPoint.labeled("hello", 100) {
 ⛔  case let .labeled(label, value):
-⛔    // ...
+⛔      // ...
 ⛔  }
 ```
 
@@ -1736,9 +1736,9 @@ Arrays, dictionaries, and optional types are written in their shorthand form whe
 ```swift
 ⛔  switch treeNode {
 ⛔  case .subtree(left: let left, right: let right):
-⛔    // ...
+⛔      // ...
 ⛔  case .leaf(element: let element):
-⛔    // ...
+⛔      // ...
 ⛔  }
 ```
 
@@ -1779,7 +1779,7 @@ Thus, when a literal is used to initialize a value of a type other than its defa
 ✅  let y3 = "a" as Character
 ✅  
 ✅  func writeByte(_ byte: UInt8) {
-✅    // ...
+✅      // ...
 ✅  }
 ✅  // Inference also occurs for function arguments, so 50 is a UInt8 without
 ✅  // explicit coercion.
@@ -1845,16 +1845,16 @@ Thus, when a literal is used to initialize a value of a type other than its defa
 
 ```swift
 ✅  var hashValue: Int {
-✅    // GOOD. What matters here is the distribution of the bit pattern
-✅    // rather than the actual numeric value.
-✅    return foo.hashValue &+ 31 * (bar.hashValue &+ 31 &* baz.hashValue)
+✅      // GOOD. What matters here is the distribution of the bit pattern
+✅      // rather than the actual numeric value.
+✅      return foo.hashValue &+ 31 * (bar.hashValue &+ 31 &* baz.hashValue)
 ✅  }
 ```
 ```swift
 ⛔  var hashValue: Int {
-⛔    // INCORRECT. This will trap arbitrarily and unpredictably depending
-⛔    // on the hash values of the individual terms.
-⛔    return foo.hashValue + 31 * (bar.hashValue + 31 * baz.hashValue)
+⛔      // INCORRECT. This will trap arbitrarily and unpredictably depending
+⛔      // on the hash values of the individual terms.
+⛔      return foo.hashValue + 31 * (bar.hashValue + 31 * baz.hashValue)
 ⛔  }
 ```
 
@@ -1890,7 +1890,7 @@ Thus, when a literal is used to initialize a value of a type other than its defa
 ✅  ///   - radix: The radix, between 2 and 36, used to compute the numeric value.
 ✅  /// - Returns: The numeric value of the scalar.
 ✅  func numericValue(of digit: UnicodeScalar, radix: Int = 10) -> Int {
-✅    // ...
+✅      // ...
 ✅  }
 ```
 ```swift
@@ -1903,7 +1903,7 @@ Thus, when a literal is used to initialize a value of a type other than its defa
 ⛔   * - Returns: The numeric value of the scalar.
 ⛔   */
 ⛔  func numericValue(of digit: UnicodeScalar, radix: Int = 10) -> Int {
-⛔    // ...
+⛔      // ...
 ⛔  }
 ```
 
@@ -1924,7 +1924,7 @@ Thus, when a literal is used to initialize a value of a type other than its defa
 ✅  /// - Parameter numbers: The numbers to sum.
 ✅  /// - Returns: The sum of the numbers.
 ✅  func sum(_ numbers: [Int]) -> Int {
-✅    // ...
+✅      // ...
 ✅  }
 ```
 ```swift
@@ -1936,7 +1936,7 @@ Thus, when a literal is used to initialize a value of a type other than its defa
 ⛔  /// - Parameter numbers: The numbers to sum.
 ⛔  /// - Returns: The sum of the numbers.
 ⛔  func sum(_ numbers: [Int]) -> Int {
-⛔    // ...
+⛔      // ...
 ⛔  }
 ```
 
@@ -1961,7 +1961,7 @@ Thus, when a literal is used to initialize a value of a type other than its defa
 ✅  /// - Returns: A string containing the contents of the invoked process's
 ✅  ///   standard output.
 ✅  func execute(command: String) -> String {
-✅    // ...
+✅      // ...
 ✅  }
 ✅  
 ✅  /// Returns the output generated by executing a command with the given string
@@ -1973,7 +1973,7 @@ Thus, when a literal is used to initialize a value of a type other than its defa
 ✅  /// - Returns: A string containing the contents of the invoked process's
 ✅  ///   standard output.
 ✅  func execute(command: String, stdin: String) -> String {
-✅    // ...
+✅      // ...
 ✅  }
 ```
 ```swift
@@ -1995,7 +1995,7 @@ Thus, when a literal is used to initialize a value of a type other than its defa
 ⛔  /// - Returns: A string containing the contents of the invoked process's
 ⛔  ///   standard output.
 ⛔  func execute(command: String, stdin: String) -> String {
-⛔    // ...
+⛔      // ...
 ⛔  }
 ```
 
@@ -2027,7 +2027,7 @@ In the following example, the comment is just repetition of what is already obvi
 ```swift
 ⛔    /// Add `Equatable` conformance.
 ⛔    extension MyType: Equatable {
-⛔      // ...
+⛔        // ...
 ⛔    }
 ```
 
@@ -2036,7 +2036,7 @@ The next example is more subtle, but it is an example of documentation that is n
 ```swift
 ⛔    /// Make `Candidate` comparable so that they can be sorted.
 ⛔    extension Candidate: Comparable {
-⛔      // ...
+⛔        // ...
 ⛔    }
 ```
 
